@@ -32,7 +32,7 @@
 
 <div id="grid-item-1_fq5rm">
 
-![Рисунок 1 статті Toolformer з чотирма окремими прикладами виклику API](../original/images/05-01.png)
+![Рисунок 1 статті Toolformer з чотирма окремими прикладами виклику API](images/05-01.png)
 
 [*Джерело ілюстрації — рисунок 1*](https://arxiv.org/pdf/2302.04761#page=1)
 

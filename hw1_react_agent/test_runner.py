@@ -174,18 +174,64 @@ def _normalize_number_text(text: str) -> str:
     )
 
 
+def _parse_number_token(token: str) -> float | None:
+    """Перетворити числовий токен у float з підтримкою тисячних роздільників."""
+
+    raw = token.replace("\u202f", "").replace(" ", "")
+    if not raw:
+        return None
+
+    has_comma = "," in raw
+    has_dot = "." in raw
+
+    normalized = raw
+    if has_comma and has_dot:
+        # Десятковим вважаємо останній із двох роздільників.
+        last_comma = raw.rfind(",")
+        last_dot = raw.rfind(".")
+        decimal_sep = "," if last_comma > last_dot else "."
+        thousands_sep = "." if decimal_sep == "," else ","
+        normalized = raw.replace(thousands_sep, "")
+        if decimal_sep == ",":
+            normalized = normalized.replace(",", ".")
+    elif has_comma:
+        parts = raw.split(",")
+        # Якщо після коми 1-2 цифри, трактуємо як десяткову кому.
+        if len(parts) == 2 and 1 <= len(parts[1]) <= 2:
+            normalized = raw.replace(",", ".")
+        else:
+            normalized = raw.replace(",", "")
+    elif has_dot:
+        parts = raw.split(".")
+        # Якщо більше однієї крапки, лишаємо останню як десяткову, інші прибираємо.
+        if len(parts) > 2:
+            normalized = "".join(parts[:-1]) + "." + parts[-1]
+        else:
+            normalized = raw
+
+    try:
+        return float(normalized)
+    except ValueError:
+        return None
+
+
+def _extract_numbers(text: str) -> list[float]:
+    """Витягнути числа з тексту з підтримкою форматів 32,727.27 / 32 727,27 / 32727.27."""
+
+    pattern = r"(?<!\d)(?:\d{1,3}(?:[ ,\u202f.]\d{3})+|\d+)(?:[.,]\d+)?(?!\d)"
+    numbers: list[float] = []
+    for token in re.findall(pattern, text):
+        parsed = _parse_number_token(token)
+        if parsed is not None:
+            numbers.append(parsed)
+    return numbers
+
+
 def _contains_value(text: str, value: float, tolerance: float = 0.02) -> bool:
-    normalized = _normalize_number_text(text)
-    token = f"{value:.2f}"
-    if token in normalized:
-        return True
-    matches = re.findall(r"\d+(?:\.\d+)?", normalized)
-    for candidate in matches:
-        try:
-            if abs(float(candidate) - value) <= tolerance:
-                return True
-        except ValueError:
-            continue
+    numbers = _extract_numbers(text)
+    for candidate in numbers:
+        if abs(candidate - value) <= tolerance:
+            return True
     return False
 
 
