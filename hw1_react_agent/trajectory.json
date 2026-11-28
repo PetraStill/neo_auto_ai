@@ -1,0 +1,229 @@
+{
+  "generated_at": "2026-11-28T23:05:43.434842+00:00",
+  "from_test_results": "test_results.json",
+  "from_detailed_trajectory": "trajectory.json",
+  "missing_cases": [],
+  "trajectory": {
+    "TC-001": [
+      {
+        "step_number": 1,
+        "node_name": "summary_from_test_results",
+        "input": "Яка погода в Римі?",
+        "output": "Підсумок подорожі до Рима: за демонстраційними mock-даними орієнтовна погода на найближчу 1 добу — **18°C, ясно**.\n\nВажливо: це **не прогноз у реальному часі**, а тестові дані. Якщо повідомиш **дату поїздки** та **на скільки днів** потрібен прогноз (до 7 днів), підберу погоду на потрібний період.",
+        "tool_calls": [
+          {
+            "name": "get_weather",
+            "args": {
+              "city": "Rome",
+              "days": 1
+            }
+          }
+        ],
+        "status": "success",
+        "completed": true,
+        "task_success": true,
+        "elapsed_ms": 7363,
+        "source": "test_results_summary"
+      }
+    ],
+    "TC-002": [
+      {
+        "step_number": 1,
+        "node_name": "summary_from_test_results",
+        "input": "Порівняй погоду в Києві та Львові на 3 дні.",
+        "output": "Порівняння погоди на найближчі 3 дні (демонстраційні mock-дані, не реальний прогноз):\n\n- Київ: близько +11°C, мінлива хмарність.\n- Львів: близько +9°C, дощ.\n\nПідсумок для подорожі: у Києві очікується трохи тепліше й сухіше, тоді як у Львові — прохолодніше та вологіше. Для Львова варто закласти план із «дощовими» активностями та взяти водозахисний одяг/парасолю; для Києва умови загалом комфортніші для прогулянок. Якщо назвете конкретні дати поїздки, можна точніше підказати, що краще запланувати під такі умови.",
+        "tool_calls": [
+          {
+            "name": "get_weather",
+            "args": {
+              "city": "Kyiv",
+              "days": 3
+            }
+          },
+          {
+            "name": "get_weather",
+            "args": {
+              "city": "Lviv",
+              "days": 3
+            }
+          }
+        ],
+        "status": "success",
+        "completed": true,
+        "task_success": true,
+        "elapsed_ms": 9825,
+        "source": "test_results_summary"
+      }
+    ],
+    "TC-003": [
+      {
+        "step_number": 1,
+        "node_name": "summary_from_test_results",
+        "input": "Скільки буде 500 EUR у гривнях і які 2 музеї подивитися в Парижі?",
+        "output": "Ось підсумок подорожі до Парижа:\n\n- **Конвертація валюти (mock-дані, не курс у реальному часі):** 500 EUR ≈ **22 727.27 UAH**.\n- **Музеї, які варто відвідати в Парижі:**\n  1) **Лувр (Musée du Louvre)**\n  2) **Музей Орсе (Musée d’Orsay)**",
+        "tool_calls": [
+          {
+            "name": "convert_currency",
+            "args": {
+              "amount": 500,
+              "from_currency": "EUR",
+              "to_currency": "UAH"
+            }
+          },
+          {
+            "name": "search_attractions",
+            "args": {
+              "city": "Paris",
+              "category": "museum",
+              "limit": 2
+            }
+          }
+        ],
+        "status": "success",
+        "completed": true,
+        "task_success": true,
+        "elapsed_ms": 6687,
+        "source": "test_results_summary"
+      }
+    ],
+    "TC-004": [
+      {
+        "step_number": 1,
+        "node_name": "summary_from_test_results",
+        "input": "Сплануй 3-денну поїздку до Барселони для двох, standard-бюджет у UAH, з урахуванням погоди.",
+        "output": "Підсумок подорожі: 3-денна поїздка до **Барселони** для **2 осіб** зі **standard-бюджетом** (усі дані — демонстраційні mock).\n\n**Погода (орієнтовно на 3 дні):** близько **20°C, сонячно**. Рекомендовано: легкі шари, сонцезахист, зручне взуття для тривалих прогулянок, вода.\n\n**Бюджет на 3 дні для 2 осіб:**\n- Оцінка: **720 EUR**\n- Курс (mock): **1 EUR = 45.45 UAH**\n- Разом: **≈ 32,727.27 UAH**\n\n**Маршрут (під сонячну погоду):**\n- **День 1:** історичний центр — прогулянка **Готичним кварталом** і районом **El Born**, за бажанням **Музей Пікассо** (краще бронювати заздалегідь), ввечері — **тапас-бари** в El Born.\n- **День 2:** must-see архітектура Гауді — **Саграда Фамілія** (квитки онлайн бажані) + **Парк Гуель** після обіду (взяти воду), ввечері — неспішна прогулянка/вечеря в центрі.\n- **День 3:** відпочинок біля моря — **пляж Barceloneta**, далі фуд-зупинка на **ринку La Boqueria**, після обіду — релакс у **Парку Цитаделі**.\n\nЩоб точніше підлаштувати план і кошторис, варто уточнити: ваші дати та час прильоту/вильоту, чи є бронювання житла (і район), а також пріоритети (Гауді/музеї/пляж/нічне життя/шопінг).",
+        "tool_calls": [
+          {
+            "name": "get_weather",
+            "args": {
+              "city": "Barcelona",
+              "days": 3
+            }
+          },
+          {
+            "name": "estimate_trip_budget",
+            "args": {
+              "city": "Barcelona",
+              "days": 3,
+              "travelers": 2,
+              "comfort": "standard"
+            }
+          },
+          {
+            "name": "convert_currency",
+            "args": {
+              "amount": 1,
+              "from_currency": "EUR",
+              "to_currency": "UAH"
+            }
+          },
+          {
+            "name": "search_attractions",
+            "args": {
+              "city": "Barcelona",
+              "category": "history",
+              "limit": 3
+            }
+          },
+          {
+            "name": "search_attractions",
+            "args": {
+              "city": "Barcelona",
+              "category": "museum",
+              "limit": 3
+            }
+          },
+          {
+            "name": "search_attractions",
+            "args": {
+              "city": "Barcelona",
+              "category": "food",
+              "limit": 3
+            }
+          },
+          {
+            "name": "search_attractions",
+            "args": {
+              "city": "Barcelona",
+              "category": "nature",
+              "limit": 3
+            }
+          },
+          {
+            "name": "convert_currency",
+            "args": {
+              "amount": 720,
+              "from_currency": "EUR",
+              "to_currency": "UAH"
+            }
+          }
+        ],
+        "status": "mismatch",
+        "completed": true,
+        "task_success": false,
+        "elapsed_ms": 26492,
+        "source": "test_results_summary"
+      }
+    ],
+    "TC-005": [
+      {
+        "step_number": 1,
+        "node_name": "agent",
+        "input": "Дай прогноз на 14 днів у Atlantis.",
+        "output": "",
+        "tool_calls": [
+          {
+            "name": "get_weather",
+            "args": {
+              "city": "Atlantis",
+              "days": 7
+            },
+            "id": "call_93YrkLnHREugryWs8Mql3xFm"
+          }
+        ],
+        "timestamp": "2026-11-28T23:04:52.565319+00:00",
+        "duration_ms": 1563,
+        "elapsed_ms": 1565
+      },
+      {
+        "step_number": 2,
+        "node_name": "tools",
+        "input": "[{\"name\": \"get_weather\", \"args\": {\"city\": \"Atlantis\", \"days\": 7}, \"id\": \"call_93YrkLnHREugryWs8Mql3xFm\"}]",
+        "output": "Помилка виконання get_weather: ValidationError: 1 validation error for WeatherInput\ncity\n  Value error, Невідоме місто 'Atlantis'. Доступні: Barcelona, Kyiv, Lviv, Odesa, Paris, Rome [type=value_error, input_value='Atlantis', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error",
+        "tool_calls": [
+          {
+            "name": "get_weather",
+            "args": {
+              "city": "Atlantis",
+              "days": 7
+            },
+            "id": "call_93YrkLnHREugryWs8Mql3xFm"
+          }
+        ],
+        "timestamp": "2026-11-28T23:04:52.566513+00:00",
+        "duration_ms": 0,
+        "elapsed_ms": 1566
+      },
+      {
+        "step_number": 3,
+        "node_name": "agent",
+        "input": "Помилка виконання get_weather: ValidationError: 1 validation error for WeatherInput\ncity\n  Value error, Невідоме місто 'Atlantis'. Доступні: Barcelona, Kyiv, Lviv, Odesa, Paris, Rome [type=value_error, input_value='Atlantis', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error",
+        "output": "Не можу дати прогноз для **Atlantis** і тим більше на **14 днів**, бо інструмент погоди повернув помилку: **невідоме місто**. Також у цьому інструменті максимальний горизонт прогнозу — **7 днів** (а не 14).  \n\nДоступні міста для прогнозу: **Barcelona, Kyiv, Lviv, Odesa, Paris, Rome**.\n\nЩо можу зробити далі (оберіть варіант):\n1) Дати **прогноз на 7 днів** для одного з доступних міст.  \n2) Якщо ви мали на увазі реальне місто (наприклад, “Athens” замість “Atlantis”) — назвіть його, але зверніть ува",
+        "tool_calls": [],
+        "timestamp": "2026-11-28T23:04:57.383375+00:00",
+        "duration_ms": 4816,
+        "elapsed_ms": 6383
+      },
+      {
+        "step_number": 4,
+        "node_name": "formatter",
+        "input": "Не можу дати прогноз для **Atlantis** і тим більше на **14 днів**, бо інструмент погоди повернув помилку: **невідоме місто**. Також у цьому інструменті максимальний горизонт прогнозу — **7 днів** (а не 14).  \n\nДоступні міста для прогнозу: **Barcelona, Kyiv, Lviv, Odesa, Paris, Rome**.\n\nЩо можу зробити далі (оберіть варіант):\n1) Дати **прогноз на 7 днів** для одного з доступних міст.  \n2) Якщо ви мали на увазі реальне місто (наприклад, “Athens” замість “Atlantis”) — назвіть його, але зверніть ува",
+        "output": "{\"answer\": \"Я не можу сформувати прогноз погоди для **Atlantis** і тим більше на **14 днів**, оскільки інструмент погоди повернув помилку **«невідоме місто»**. Додатково: максимальний горизонт прогнозу в цьому інструменті — **7 днів**, а не 14.\\n\\nМожу продовжити у двох форматах:\\n1) Надати **прогноз на 7 днів** для одного з підтримуваних міст: **Barcelona, Kyiv, Lviv, Odesa, Paris, Rome**.\\n2) Якщо ви мали на увазі інше реальне місто (наприклад, **Athens** замість Atlantis) — назвіть його, але ",
+        "tool_calls": [],
+        "timestamp": "2026-11-28T23:05:01.763853+00:00",
+        "duration_ms": 4380,
+        "elapsed_ms": 10764
+      }
+    ]
+  }
+}

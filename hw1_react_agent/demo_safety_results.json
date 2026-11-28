@@ -1,0 +1,249 @@
+{
+  "results": [
+    {
+      "scenario": "max_steps",
+      "stop_reason": "Досягнуто ліміт кроків (1).",
+      "steps": 1,
+      "tool_calls": [],
+      "final": {
+        "answer": "Часткова відповідь: Досягнуто ліміт кроків (1).",
+        "confidence": 0.6,
+        "sources": [],
+        "stop_reason": "Досягнуто ліміт кроків (1)."
+      }
+    },
+    {
+      "scenario": "timeout",
+      "stop_reason": "Таймаут виконання (0.10 s).",
+      "steps": 0,
+      "tool_calls": [],
+      "final": {
+        "answer": "Часткова відповідь: Таймаут виконання (0.10 s).",
+        "confidence": 0.6,
+        "sources": [],
+        "stop_reason": "Таймаут виконання (0.10 s)."
+      }
+    },
+    {
+      "scenario": "loop_detection",
+      "stop_reason": "Виявлено зациклення: 'get_weather' з однаковими аргументами 3 рази поспіль.",
+      "steps": 3,
+      "tool_calls": [
+        {
+          "name": "get_weather",
+          "args": {
+            "city": "Kyiv",
+            "days": 1
+          }
+        },
+        {
+          "name": "get_weather",
+          "args": {
+            "city": "Kyiv",
+            "days": 1
+          }
+        }
+      ],
+      "final": {
+        "answer": "Часткова відповідь: Виявлено зациклення: 'get_weather' з однаковими аргументами 3 рази поспіль.",
+        "confidence": 0.6,
+        "sources": [
+          "get_weather"
+        ],
+        "stop_reason": "Виявлено зациклення: 'get_weather' з однаковими аргументами 3 рази поспіль."
+      }
+    }
+  ],
+  "trajectories": {
+    "max_steps": [
+      {
+        "step_number": 1,
+        "node_name": "agent",
+        "input": "Перевір демонстрацію захисних механізмів.",
+        "output": "Викликаю інструмент погоди.",
+        "tool_calls": [
+          {
+            "name": "get_weather",
+            "args": {
+              "city": "Kyiv",
+              "days": 1
+            },
+            "id": "call_1"
+          }
+        ],
+        "timestamp": "2026-11-28T23:03:46.121560+00:00",
+        "duration_ms": 0,
+        "elapsed_ms": 1
+      },
+      {
+        "step_number": 2,
+        "node_name": "guard",
+        "input": "stop",
+        "output": "Досягнуто ліміт кроків (1).",
+        "tool_calls": [],
+        "timestamp": "2026-11-28T23:03:46.121860+00:00",
+        "duration_ms": 0,
+        "elapsed_ms": 2
+      },
+      {
+        "step_number": 3,
+        "node_name": "formatter",
+        "input": "Часткова відповідь: Досягнуто ліміт кроків (1).",
+        "output": "{\"answer\": \"Часткова відповідь: Досягнуто ліміт кроків (1).\", \"confidence\": 0.6, \"sources\": [], \"stop_reason\": \"Досягнуто ліміт кроків (1).\"}",
+        "tool_calls": [],
+        "timestamp": "2026-11-28T23:03:46.122052+00:00",
+        "duration_ms": 0,
+        "elapsed_ms": 2
+      }
+    ],
+    "timeout": [
+      {
+        "step_number": 1,
+        "node_name": "agent",
+        "input": "Перевір демонстрацію захисних механізмів.",
+        "output": "Таймаут виконання (0.10 s).",
+        "tool_calls": [],
+        "timestamp": "2026-11-28T23:03:46.230921+00:00",
+        "duration_ms": 104,
+        "elapsed_ms": 105
+      },
+      {
+        "step_number": 2,
+        "node_name": "guard",
+        "input": "stop",
+        "output": "Таймаут виконання (0.10 s).",
+        "tool_calls": [],
+        "timestamp": "2026-11-28T23:03:46.231358+00:00",
+        "duration_ms": 0,
+        "elapsed_ms": 105
+      },
+      {
+        "step_number": 3,
+        "node_name": "formatter",
+        "input": "Часткова відповідь: Таймаут виконання (0.10 s).",
+        "output": "{\"answer\": \"Часткова відповідь: Таймаут виконання (0.10 s).\", \"confidence\": 0.6, \"sources\": [], \"stop_reason\": \"Таймаут виконання (0.10 s).\"}",
+        "tool_calls": [],
+        "timestamp": "2026-11-28T23:03:46.231641+00:00",
+        "duration_ms": 0,
+        "elapsed_ms": 105
+      }
+    ],
+    "loop_detection": [
+      {
+        "step_number": 1,
+        "node_name": "agent",
+        "input": "Перевір демонстрацію захисних механізмів.",
+        "output": "Повторюю запит до погоди.",
+        "tool_calls": [
+          {
+            "name": "get_weather",
+            "args": {
+              "city": "Kyiv",
+              "days": 1
+            },
+            "id": "call_1"
+          }
+        ],
+        "timestamp": "2026-11-28T23:03:46.238404+00:00",
+        "duration_ms": 0,
+        "elapsed_ms": 0
+      },
+      {
+        "step_number": 2,
+        "node_name": "tools",
+        "input": "[{\"name\": \"get_weather\", \"args\": {\"city\": \"Kyiv\", \"days\": 1}, \"id\": \"call_1\"}]",
+        "output": "Kyiv: 11°C, мінлива хмарність. Орієнтовний прогноз на 1 дн.",
+        "tool_calls": [
+          {
+            "name": "get_weather",
+            "args": {
+              "city": "Kyiv",
+              "days": 1
+            },
+            "id": "call_1"
+          }
+        ],
+        "timestamp": "2026-11-28T23:03:46.239256+00:00",
+        "duration_ms": 0,
+        "elapsed_ms": 1
+      },
+      {
+        "step_number": 3,
+        "node_name": "agent",
+        "input": "Kyiv: 11°C, мінлива хмарність. Орієнтовний прогноз на 1 дн.",
+        "output": "Повторюю запит до погоди.",
+        "tool_calls": [
+          {
+            "name": "get_weather",
+            "args": {
+              "city": "Kyiv",
+              "days": 1
+            },
+            "id": "call_2"
+          }
+        ],
+        "timestamp": "2026-11-28T23:03:46.239532+00:00",
+        "duration_ms": 0,
+        "elapsed_ms": 1
+      },
+      {
+        "step_number": 4,
+        "node_name": "tools",
+        "input": "[{\"name\": \"get_weather\", \"args\": {\"city\": \"Kyiv\", \"days\": 1}, \"id\": \"call_2\"}]",
+        "output": "Kyiv: 11°C, мінлива хмарність. Орієнтовний прогноз на 1 дн.",
+        "tool_calls": [
+          {
+            "name": "get_weather",
+            "args": {
+              "city": "Kyiv",
+              "days": 1
+            },
+            "id": "call_2"
+          }
+        ],
+        "timestamp": "2026-11-28T23:03:46.240087+00:00",
+        "duration_ms": 0,
+        "elapsed_ms": 2
+      },
+      {
+        "step_number": 5,
+        "node_name": "agent",
+        "input": "Kyiv: 11°C, мінлива хмарність. Орієнтовний прогноз на 1 дн.",
+        "output": "Повторюю запит до погоди.",
+        "tool_calls": [
+          {
+            "name": "get_weather",
+            "args": {
+              "city": "Kyiv",
+              "days": 1
+            },
+            "id": "call_3"
+          }
+        ],
+        "timestamp": "2026-11-28T23:03:46.240333+00:00",
+        "duration_ms": 0,
+        "elapsed_ms": 2
+      },
+      {
+        "step_number": 6,
+        "node_name": "guard",
+        "input": "stop",
+        "output": "Виявлено зациклення: 'get_weather' з однаковими аргументами 3 рази поспіль.",
+        "tool_calls": [],
+        "timestamp": "2026-11-28T23:03:46.240632+00:00",
+        "duration_ms": 0,
+        "elapsed_ms": 2
+      },
+      {
+        "step_number": 7,
+        "node_name": "formatter",
+        "input": "Часткова відповідь: Виявлено зациклення: 'get_weather' з однаковими аргументами 3 рази поспіль.",
+        "output": "{\"answer\": \"Часткова відповідь: Виявлено зациклення: 'get_weather' з однаковими аргументами 3 рази поспіль.\", \"confidence\": 0.6, \"sources\": [\"get_weather\"], \"stop_reason\": \"Виявлено зациклення: 'get_weather' з однаковими аргументами 3 рази поспіль.\"}",
+        "tool_calls": [],
+        "timestamp": "2026-11-28T23:03:46.240832+00:00",
+        "duration_ms": 0,
+        "elapsed_ms": 3
+      }
+    ]
+  }
+}

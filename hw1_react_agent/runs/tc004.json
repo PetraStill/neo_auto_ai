@@ -1,0 +1,101 @@
+{
+  "provider_mode": "real_provider",
+  "provider": "openai",
+  "model": "gpt-5.2",
+  "force_fallback": false,
+  "provider_error": null,
+  "results": [
+    {
+      "test_id": "TC-004",
+      "query": "Сплануй 3-денну поїздку до Барселони для двох, standard-бюджет у UAH, з урахуванням погоди.",
+      "expected": "Комплексна відповідь: погода, бюджет у EUR і конвертація в UAH.",
+      "expected_tools": [
+        "get_weather",
+        "estimate_trip_budget",
+        "convert_currency"
+      ],
+      "actual": "Підсумок подорожі: 3-денна поїздка до **Барселони** для **2 осіб** зі **standard-бюджетом** (усі дані — демонстраційні mock).\n\n**Погода (орієнтовно на 3 дні):** близько **20°C, сонячно**. Рекомендовано: легкі шари, сонцезахист, зручне взуття для тривалих прогулянок, вода.\n\n**Бюджет на 3 дні для 2 осіб:**\n- Оцінка: **720 EUR**\n- Курс (mock): **1 EUR = 45.45 UAH**\n- Разом: **≈ 32,727.27 UAH**\n\n**Маршрут (під сонячну погоду):**\n- **День 1:** історичний центр — прогулянка **Готичним кварталом** і районом **El Born**, за бажанням **Музей Пікассо** (краще бронювати заздалегідь), ввечері — **тапас-бари** в El Born.\n- **День 2:** must-see архітектура Гауді — **Саграда Фамілія** (квитки онлайн бажані) + **Парк Гуель** після обіду (взяти воду), ввечері — неспішна прогулянка/вечеря в центрі.\n- **День 3:** відпочинок біля моря — **пляж Barceloneta**, далі фуд-зупинка на **ринку La Boqueria**, після обіду — релакс у **Парку Цитаделі**.\n\nЩоб точніше підлаштувати план і кошторис, варто уточнити: ваші дати та час прильоту/вильоту, чи є бронювання житла (і район), а також пріоритети (Гауді/музеї/пляж/нічне життя/шопінг).",
+      "completed": true,
+      "task_success": false,
+      "status": "mismatch",
+      "steps": 3,
+      "tool_calls": [
+        {
+          "name": "get_weather",
+          "args": {
+            "city": "Barcelona",
+            "days": 3
+          }
+        },
+        {
+          "name": "estimate_trip_budget",
+          "args": {
+            "city": "Barcelona",
+            "days": 3,
+            "travelers": 2,
+            "comfort": "standard"
+          }
+        },
+        {
+          "name": "convert_currency",
+          "args": {
+            "amount": 1,
+            "from_currency": "EUR",
+            "to_currency": "UAH"
+          }
+        },
+        {
+          "name": "search_attractions",
+          "args": {
+            "city": "Barcelona",
+            "category": "history",
+            "limit": 3
+          }
+        },
+        {
+          "name": "search_attractions",
+          "args": {
+            "city": "Barcelona",
+            "category": "museum",
+            "limit": 3
+          }
+        },
+        {
+          "name": "search_attractions",
+          "args": {
+            "city": "Barcelona",
+            "category": "food",
+            "limit": 3
+          }
+        },
+        {
+          "name": "search_attractions",
+          "args": {
+            "city": "Barcelona",
+            "category": "nature",
+            "limit": 3
+          }
+        },
+        {
+          "name": "convert_currency",
+          "args": {
+            "amount": 720,
+            "from_currency": "EUR",
+            "to_currency": "UAH"
+          }
+        }
+      ],
+      "tools_match": true,
+      "answer_match": false,
+      "extra_tool_calls": 5,
+      "elapsed_ms": 26492,
+      "complexity": "complex",
+      "hit_max_steps": false,
+      "hit_timeout": false,
+      "loop_detected": false,
+      "stop_reason": null,
+      "provider": "openai",
+      "model": "gpt-5.2"
+    }
+  ]
+}

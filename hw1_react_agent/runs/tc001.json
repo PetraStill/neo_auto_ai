@@ -1,0 +1,42 @@
+{
+  "provider_mode": "real_provider",
+  "provider": "openai",
+  "model": "gpt-5.2",
+  "force_fallback": false,
+  "provider_error": null,
+  "results": [
+    {
+      "test_id": "TC-001",
+      "query": "Яка погода в Римі?",
+      "expected": "Коротка відповідь про погоду в Римі.",
+      "expected_tools": [
+        "get_weather"
+      ],
+      "actual": "Підсумок подорожі до Рима: за демонстраційними mock-даними орієнтовна погода на найближчу 1 добу — **18°C, ясно**.\n\nВажливо: це **не прогноз у реальному часі**, а тестові дані. Якщо повідомиш **дату поїздки** та **на скільки днів** потрібен прогноз (до 7 днів), підберу погоду на потрібний період.",
+      "completed": true,
+      "task_success": true,
+      "status": "success",
+      "steps": 2,
+      "tool_calls": [
+        {
+          "name": "get_weather",
+          "args": {
+            "city": "Rome",
+            "days": 1
+          }
+        }
+      ],
+      "tools_match": true,
+      "answer_match": true,
+      "extra_tool_calls": 0,
+      "elapsed_ms": 7363,
+      "complexity": "simple",
+      "hit_max_steps": false,
+      "hit_timeout": false,
+      "loop_detected": false,
+      "stop_reason": null,
+      "provider": "openai",
+      "model": "gpt-5.2"
+    }
+  ]
+}

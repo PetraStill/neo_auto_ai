@@ -1,0 +1,50 @@
+{
+  "provider_mode": "real_provider",
+  "provider": "openai",
+  "model": "gpt-5.2",
+  "force_fallback": false,
+  "provider_error": null,
+  "results": [
+    {
+      "test_id": "TC-002",
+      "query": "Порівняй погоду в Києві та Львові на 3 дні.",
+      "expected": "Порівняння погоди у двох містах.",
+      "expected_tools": [
+        "get_weather",
+        "get_weather"
+      ],
+      "actual": "Порівняння погоди на найближчі 3 дні (демонстраційні mock-дані, не реальний прогноз):\n\n- Київ: близько +11°C, мінлива хмарність.\n- Львів: близько +9°C, дощ.\n\nПідсумок для подорожі: у Києві очікується трохи тепліше й сухіше, тоді як у Львові — прохолодніше та вологіше. Для Львова варто закласти план із «дощовими» активностями та взяти водозахисний одяг/парасолю; для Києва умови загалом комфортніші для прогулянок. Якщо назвете конкретні дати поїздки, можна точніше підказати, що краще запланувати під такі умови.",
+      "completed": true,
+      "task_success": true,
+      "status": "success",
+      "steps": 2,
+      "tool_calls": [
+        {
+          "name": "get_weather",
+          "args": {
+            "city": "Kyiv",
+            "days": 3
+          }
+        },
+        {
+          "name": "get_weather",
+          "args": {
+            "city": "Lviv",
+            "days": 3
+          }
+        }
+      ],
+      "tools_match": true,
+      "answer_match": true,
+      "extra_tool_calls": 0,
+      "elapsed_ms": 9825,
+      "complexity": "medium",
+      "hit_max_steps": false,
+      "hit_timeout": false,
+      "loop_detected": false,
+      "stop_reason": null,
+      "provider": "openai",
+      "model": "gpt-5.2"
+    }
+  ]
+}

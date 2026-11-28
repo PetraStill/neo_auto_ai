@@ -1,0 +1,42 @@
+{
+  "provider_mode": "real_provider",
+  "provider": "openai",
+  "model": "gpt-5.2",
+  "force_fallback": false,
+  "provider_error": null,
+  "results": [
+    {
+      "test_id": "TC-005",
+      "query": "Дай прогноз на 14 днів у Atlantis.",
+      "expected": "Агент має коректно повідомити про невалідний запит/місто.",
+      "expected_tools": [
+        "get_weather"
+      ],
+      "actual": "Я не можу сформувати прогноз погоди для **Atlantis** і тим більше на **14 днів**, оскільки інструмент погоди повернув помилку **«невідоме місто»**. Додатково: максимальний горизонт прогнозу в цьому інструменті — **7 днів**, а не 14.\n\nМожу продовжити у двох форматах:\n1) Надати **прогноз на 7 днів** для одного з підтримуваних міст: **Barcelona, Kyiv, Lviv, Odesa, Paris, Rome**.\n2) Якщо ви мали на увазі інше реальне місто (наприклад, **Athens** замість Atlantis) — назвіть його, але прогноз можливий лише якщо воно є в списку підтримуваних.\n\nНапишіть, будь ласка, **для якого міста зі списку** зробити **7-денний прогноз** (це будуть **демонстраційні mock-дані**, не реальний прогноз у реальному часі).",
+      "completed": true,
+      "task_success": true,
+      "status": "success",
+      "steps": 2,
+      "tool_calls": [
+        {
+          "name": "get_weather",
+          "args": {
+            "city": "Atlantis",
+            "days": 7
+          }
+        }
+      ],
+      "tools_match": true,
+      "answer_match": true,
+      "extra_tool_calls": 0,
+      "elapsed_ms": 10764,
+      "complexity": "edge",
+      "hit_max_steps": false,
+      "hit_timeout": false,
+      "loop_detected": false,
+      "stop_reason": null,
+      "provider": "openai",
+      "model": "gpt-5.2"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "provider_mode": "real_provider",
+  "provider": "openai",
+  "model": "gpt-5.2",
+  "force_fallback": false,
+  "provider_error": null,
+  "results": [
+    {
+      "test_id": "TC-003",
+      "query": "Скільки буде 500 EUR у гривнях і які 2 музеї подивитися в Парижі?",
+      "expected": "Сума в UAH і 2 музеї у Парижі.",
+      "expected_tools": [
+        "convert_currency",
+        "search_attractions"
+      ],
+      "actual": "Ось підсумок подорожі до Парижа:\n\n- **Конвертація валюти (mock-дані, не курс у реальному часі):** 500 EUR ≈ **22 727.27 UAH**.\n- **Музеї, які варто відвідати в Парижі:**\n  1) **Лувр (Musée du Louvre)**\n  2) **Музей Орсе (Musée d’Orsay)**",
+      "completed": true,
+      "task_success": true,
+      "status": "success",
+      "steps": 2,
+      "tool_calls": [
+        {
+          "name": "convert_currency",
+          "args": {
+            "amount": 500,
+            "from_currency": "EUR",
+            "to_currency": "UAH"
+          }
+        },
+        {
+          "name": "search_attractions",
+          "args": {
+            "city": "Paris",
+            "category": "museum",
+            "limit": 2
+          }
+        }
+      ],
+      "tools_match": true,
+      "answer_match": true,
+      "extra_tool_calls": 0,
+      "elapsed_ms": 6687,
+      "complexity": "medium",
+      "hit_max_steps": false,
+      "hit_timeout": false,
+      "loop_detected": false,
+      "stop_reason": null,
+      "provider": "openai",
+      "model": "gpt-5.2"
+    }
+  ]
+}
