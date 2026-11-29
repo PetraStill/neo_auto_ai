@@ -17,6 +17,8 @@
 
 `httpx.Timeout(10.0)` задає однаковий ліміт для всіх чотирьох фаз. Це не сукупний ліміт запиту. `timeout=None` вимикає відповідні тайм-аути HTTPX, але інші дедлайни або мережеві помилки все ще можуть завершити запит. Requests окремо приймає пару `(connect, read)`. Там `read` також обмежує очікування між даними, а не весь час завантаження.
 
+**HTTP-клієнт і транспорт.** HTTP означає Hypertext Transfer Protocol. HTTPX — клієнт Python з `Client` для синхронних викликів і `AsyncClient` для викликів через `await`. У синхронному варіанті потік чекає на результат. Асинхронне очікування дає event loop змогу виконувати інші корутини. Транспорт у HTTPX — інтерфейс, якому клієнт передає підготовлений HTTP-запит. Реальний транспорт працює з мережею й пулом з’єднань, а тестовий може повернути локальну відповідь. [HTTPX — Transports](https://www.python-httpx.org/advanced/transports/).
+
 **Приклад для `tool_wrapper.py`.** Значення ілюстративні. У цьому асинхронному виклику 12 секунд застосовуються до одного `client.get()`, який у звичайному режимі читає тіло відповіді перед поверненням. Якщо потрібен спільний дедлайн з асинхронними повторами, блок має охопити весь цикл із його паузами. `asyncio.timeout()` покладається на кооперативне скасування. Сервер може продовжити вже розпочату дію.
 
 ```python
@@ -33,7 +35,42 @@ async def get_with_deadline(client: httpx.AsyncClient, path: str) -> httpx.Respo
 
 Для синхронного виклику нижче ліміти фаз застосовуються до кожної спроби, а кількість спроб задає Tenacity. Синхронна обгортка вимірює тривалість, але не зупиняє довільну функцію за часом. Значення тайм-аутів підбирають за виміряною затримкою та бюджетом операції.
 
+### **HTTP/1.1, HTTP/2 та HTTP/3**
+
+HTTP зберігає спільну прикладну семантику методів і статусів. Версії відрізняються тим, як передають повідомлення та використовують з’єднання.
+
+| Версія | Передавання | Конкурентність і Head-of-Line Blocking (HOL) |
+| --- | --- | --- |
+| HTTP/1.1 | Текстові стартовий рядок і заголовки, тіло може бути двійковим. Зазвичай TCP, а для HTTPS також TLS | HTTP pipelining дозволяє надсилати кілька запитів без очікування, але відповіді на одному з’єднанні повертаються в порядку запитів. Повільна перша відповідь затримує решту на рівні HTTP |
+| HTTP/2 | Двійкові кадри, заголовки стискає HPACK (формат стискання полів заголовків HTTP/2). Зазвичай TCP із TLS у веброзгортаннях | Multiplexing перемежовує кадри незалежних обмінів (streams) на одному з’єднанні. Втрата TCP-сегмента може затримати всі потоки цього з’єднання, поки TCP не відновить порядок байтів |
+| HTTP/3 | Двійкові кадри поверх QUIC, транспортного протоколу на UDP з інтегрованим TLS 1.3. Заголовки використовують QPACK | QUIC забезпечує впорядковане доставлення окремо для кожного потоку. Втрата даних одного потоку не створює загального блокування через порядок байтів з’єднання. Спільне керування перевантаженням і залежності QPACK усе ще можуть впливати на затримку |
+
+TCP — Transmission Control Protocol, який надає надійний впорядкований потік байтів. TLS — Transport Layer Security, який забезпечує захист даних у дорозі. UDP — User Datagram Protocol. Multiplexing дає змогу використовувати одне з’єднання для кількох одночасних обмінів, зменшуючи потребу в окремих з’єднаннях і повторних рукостисканнях. Результат залежить від втрат пакетів, навантаження та підтримки протоколу на шляху. Наприклад, довгий inference або один малий HTTP-запит можуть майже не виграти від HTTP/2. [RFC 9112](https://www.rfc-editor.org/rfc/rfc9112.html) · [RFC 9113](https://www.rfc-editor.org/rfc/rfc9113.html) · [RFC 9114](https://www.rfc-editor.org/rfc/rfc9114.html) · [HPACK](https://www.rfc-editor.org/rfc/rfc7541.html) · [QUIC](https://www.rfc-editor.org/rfc/rfc9000.html) · [QPACK](https://www.rfc-editor.org/rfc/rfc9204.html).
+
+Установіть додаткову залежність через `pip install "httpx[http2]"`. Параметр `http2=True` вмикає підтримку в клієнті. Фактично узгоджена версія залежить від сервера й мережевого шляху. Перевірити її можна через `response.http_version`. Та сама опція є в `AsyncClient`. [HTTPX — HTTP/2 Support](https://www.python-httpx.org/http2/).
+
+```python
+import httpx
+
+with httpx.Client(http2=True, timeout=5.0) as client:
+    response = client.get("https://www.python-httpx.org/")
+    response.raise_for_status()
+    print(response.http_version)
+```
+
 ## **Tenacity: гнучкі retry-стратегії**
+
+**Retry** — нова спроба виконати логічну операцію після збою. Повтор має сенс для *transient errors*, тобто тимчасових помилок, як-от коротка недоступність сервісу чи окремий тимчасовий timeout. Timeout обмежує очікування, а готовність до повтору визначають за типом збою, станом операції та часом, що залишився. Постійна відмова в доступі, порушений контракт або неправильний URL потребують виправлення чи окремого рішення.
+
+| Стратегія | Пауза після `k`-ї невдалої спроби, починаючи з `k=1` |
+| --- | --- |
+| Immediate retry | `0`. Корисний лише для окремих коротких збоїв у межах бюджету |
+| Fixed delay | Однакове `d` перед кожним повтором |
+| Linear backoff | Наприклад `d × k`, що дає 1, 2, 3, 4 секунди для `d=1` |
+| Exponential backoff | `min(cap, base × 2^(k−1))`. Для `base=1 с` і `cap≥16 с` перші паузи становлять 1, 2, 4, 8, 16 секунд |
+| Full jitter | Випадкова пауза з вікна від 0 до відповідної межі exponential backoff |
+
+За одночасного збою клієнти з однаковим розкладом можуть повторити запити разом і знову перевантажити сервіс. Це **Thundering Herd Problem**. Jitter розсіює повтори в часі. **Circuit Breaker** після серії відповідних помилок тимчасово припиняє виклики до залежності, а після паузи дозволяє контрольні проби. **Fallback** зберігає частину функціональності, наприклад повертає кешовані дані з позначкою про давність або перемикає читання на резервне джерело. [AWS — Exponential Backoff and Jitter](https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/) · [Azure Architecture Center — Circuit Breaker](https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker).
 
 Tenacity дає змогу окремо задати умову повтору, ліміт спроб, паузу й обробку фінальної помилки.
 
@@ -76,9 +113,54 @@ def fetch_weather_once(client: httpx.Client, city: str) -> dict:
 
 **Коли повтор дублює дію.** Наприклад, сервіс міг прийняти `send_email`, але клієнт отримав `ReadTimeout` до підтвердження. Повторне надсилання може відправити другий лист. Аналогічний ризик є у бронювання чи оплати. Для операції зі зміною стану потрібна підтверджена ідемпотентність, перевірка статусу або достовірне свідчення, що попередню дію не застосовано. Якщо API підтримує дедуплікацію, повторюють ту саму логічну операцію з тим самим ключем ідемпотентності. Новий ключ означає окрему операцію. За невідомого стану застосунок спочатку намагається звірити результат із сервісом.
 
+### **На якому рівні повторювати**
+
+| Рівень | Коли застосовується | Вплив |
+| --- | --- | --- |
+| LLM | Новий запит до моделі, щоб уточнити намір, виправити аргументи після повідомлення про помилку або вибрати інший інструмент | Додає inference, токени, затримку та вартість. Нові аргументи варто повторно перевіряти |
+| Runtime | Повтор того самого валідованого виклику за політикою, наприклад повтор читання після `ReadTimeout` | Зазвичай без нового звернення до LLM. Додає мережеві виклики та час, але може відновити результат після тимчасового збою |
+| Orchestration layer | Повтор або відновлення кроку воркфлоу зі збереженого стану, перемикання на fallback чи контрольоване перепланування | Витрати залежать від масштабу кроку. Повтор усього воркфлоу може дублювати вже виконану роботу |
+
+Для детермінованих перевірок і повторів з однаковими параметрами достатньо коду. Коли потрібен новий вибір на основі спостереження, воркфлоу може звернутися до LLM в межах бюджету. Узгоджуйте ліміти всіх шарів. Наприклад, 3 спроби оркестратора, кожна з 3 спробами runtime, можуть дати 9 викликів залежності. `stop_after_attempt(3)` дає одну початкову спробу і щонайбільше два повтори. [Tenacity](https://tenacity.readthedocs.io/en/latest/).
+
 ## **Декоратор-обгортка**
 
 Обгортка нижче синхронна. Вона задає політику повтору явно, вимірює час усіх спроб із паузами за монотонним годинником і записує безпечні метадані. Вона передає виняток далі. На межі застосунку його можна перетворити на погоджений код помилки без сирого повідомлення. Налаштування повторів у SDK, транспорті та обгортці слід враховувати разом, бо кожен шар може мати власні спроби.
+
+**Метадані функції.** `__name__` — ім’я функції, `__doc__` — docstring (рядок документації, записаний першим оператором у тілі), `__annotations__` містить анотації параметрів і результату, а `__module__` показує модуль визначення. `functools.wraps` переносить ці атрибути й додає `__wrapped__` із посиланням на оригінал. `*args` збирає позиційні аргументи, `**kwargs` — іменовані. У виклику `func(*args, **kwargs)` вони розпаковуються. Декоратор застосовується під час визначення функції, а wrapper працює під час кожного виклику. [Python — functools.wraps](https://docs.python.org/3/library/functools.html#functools.wraps).
+
+```python
+import logging
+from functools import wraps
+from inspect import signature
+
+def log_call_without_wraps(func):
+    def wrapper(*args, **kwargs):
+        logging.info("Виклик %s", func.__name__)
+        return func(*args, **kwargs)
+    return wrapper
+
+def log_call(func):
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+        logging.info("Виклик %s", func.__name__)
+        return func(*args, **kwargs)
+    return wrapper
+
+def ticket_count(adults: int) -> int:
+    """Повернути кількість дорослих квитків."""
+    return adults
+
+without_metadata = log_call_without_wraps(ticket_count)
+with_metadata = log_call(ticket_count)
+assert without_metadata.__name__ == "wrapper"
+assert without_metadata.__doc__ is None
+assert with_metadata.__wrapped__ is ticket_count
+assert signature(with_metadata) == signature(ticket_count)
+assert with_metadata(adults=2) == 2
+```
+
+Якщо LangChain автоматично виводить схему з обгорнутої функції без метаданих, він може побачити `wrapper(*args, **kwargs)` замість потрібних полів і втратити опис інструмента. У сучасних API, наприклад OpenAI Responses, визначення інструментів передаємо через окремий параметр `tools`. У повідомленнях можна задавати інструкції про використання. [LangChain — Tools](https://docs.langchain.com/oss/python/langchain/tools) · [OpenAI — Defining functions](https://developers.openai.com/api/docs/guides/function-calling/#defining-functions).
 
 **Продовження `tool_wrapper.py`.** Реєстрація LangChain відбувається після обгортання функції.
 
@@ -193,6 +275,42 @@ class AuditLog:
 ## **Тестування інструментів**
 
 Для окремих перевірок використовуйте unit-тести, а для справжньої мережевої поведінки — інтеграційні. Контрактні тести на кшталт Pact перевіряють домовленість між споживачем і провайдером. Hypothesis генерує вхідні дані для перевірки властивостей. Для моків `unittest.mock.patch` змінює ім’я там, де код його шукає. Якщо `tools.weather` імпортує `get` через `from httpx import get`, патчиться `tools.weather.get`.
+
+**Рівні підміни залежностей.** Dependency isolation дає контроль над відповіддю залежності, а reproducibility означає, що той самий тест може відтворити потрібний сценарій без залежності від доступності зовнішнього сервісу.
+
+| Засіб | Що підміняє | Що перевіряти |
+| --- | --- | --- |
+| `Mock` / `MagicMock` | Python-об’єкт або метод | Аргументи й послідовність звернень до LLM, retriever, генератора embeddings, клієнта vector database чи external API |
+| `httpx.MockTransport` | Транспорт конкретного HTTPX-клієнта | Метод, URL, заголовки й тіло запиту, обробку підставленої відповіді або винятку |
+| RESPX | HTTPX-запити через налаштовані маршрути, зокрема в межах `respx.mock` | Зіставлення запиту, історію викликів і сценарії кількох відповідей |
+
+Мок моделі може повернути заздалегідь підготовлений tool call, retriever — фіксований набір документів, а сервіс embeddings — вектори відомої форми. Перевірки якості пошуку або генерації потребують окремих даних і критеріїв.
+
+**`unittest.mock`.** `Mock` записує виклики. `MagicMock` додатково надає підтримувані magic methods, які ще звуть dunder methods від *double underscore*, наприклад `__len__` і `__enter__`. `AsyncMock` представляє асинхронний callable. Для нього можна перевірити очікування через `assert_awaited_once_with()`. `return_value` задає звичайний результат, а `side_effect` може бути функцією, винятком або послідовністю результатів і винятків. `call_count` лічить виклики, `call_args` зберігає останній, а `call_args_list` — усі. `assert_called_once()` перевіряє рівно один виклик, `assert_called_with()` — аргументи останнього. [Python — unittest.mock](https://docs.python.org/3/library/unittest.mock.html).
+
+```python
+from unittest.mock import MagicMock, call
+
+import httpx
+from tenacity import Retrying, retry_if_exception_type, stop_after_attempt, wait_none
+
+fetch = MagicMock(side_effect=[
+    httpx.ReadTimeout("Перший timeout"),
+    httpx.ReadTimeout("Другий timeout"),
+    {"temperature_c": 7},
+])
+retry_read = Retrying(
+    stop=stop_after_attempt(3),
+    retry=retry_if_exception_type(httpx.ReadTimeout),
+    wait=wait_none(),  # Тест без реальних пауз.
+    reraise=True,
+)
+assert retry_read(fetch, "Kyiv") == {"temperature_c": 7}
+assert fetch.call_count == 3
+assert fetch.call_args == call("Kyiv")
+assert fetch.call_args_list == [call("Kyiv")] * 3
+fetch.assert_called_with("Kyiv")
+```
 
 **Unit-тести Pydantic.** Помістіть блок у `test_wrapper.py`. Тести передають фіксовану поточну дату через контекст валідації. Без контексту приклад користується локальною датою процесу.
 
@@ -392,4 +510,35 @@ def test_audit_returns_independent_copy():
     assert audit.get_summary() == {"ok": 1}
 ```
 
-**Локальна перевірка.** Python 3.14.7, HTTPX 0.29.0, Tenacity 9.2.1, pytest 9.2.0, Pydantic 2.14.4 і langchain-core 1.8.5. Оригінальний `test_httpx_mocktransport` завершився з HTTP 404 через кутові дужки в `base_url`. Оригінальний тест Tenacity завершився з `RetryError` після трьох спроб і близько трьох секунд очікування. Виправлений набір пройшов усі 21 тест. Під час імпорту залежності LangSmith зафіксовано 17 попереджень про застарілий API `asyncio.iscoroutinefunction`. Зовнішніх HTTP-викликів не було.
+**RESPX.** Цей тест задає три дії для одного маршруту. Перший запит отримує timeout, другий — HTTP 503, третій — HTTP 200 із синтетичними даними. Повернення `httpx.Response(200, content=b"not json")` у RESPX або `MockTransport` імітує невалідний JSON. Помилку тоді піднімає `.json()`, а HTTP-помилку виявляє `.raise_for_status()`. Для залежності поза мережею використовуйте зарезервовані адреси на кшталт `.example`. [HTTPX — Mock transports](https://www.python-httpx.org/advanced/transports/#mock-transports) · [RESPX — User guide](https://lundberg.github.io/respx/guide/).
+
+```python
+import httpx
+import respx
+from tenacity import Retrying, retry_if_exception, stop_after_attempt, wait_none
+
+from tool_wrapper import fetch_weather_once, weather_retryable
+
+def test_weather_respx_retry():
+    with respx.mock:
+        route = respx.get(
+            "https://weather.example/v1/current", params={"city": "Kyiv"}
+        )
+        route.side_effect = [
+            httpx.ReadTimeout("synthetic timeout"),
+            httpx.Response(503),
+            httpx.Response(200, json={"temperature_c": 7}),
+        ]
+        retry_read = Retrying(
+            stop=stop_after_attempt(3),
+            retry=retry_if_exception(weather_retryable),
+            wait=wait_none(),
+            reraise=True,
+        )
+        with httpx.Client(base_url="https://weather.example") as client:
+            assert retry_read(fetch_weather_once, client, "Kyiv") == {"temperature_c": 7}
+
+        assert route.call_count == 3
+```
+
+**Результати перевірки попередньої редакції.** Python 3.14.7, HTTPX 0.29.0, Tenacity 9.2.1, pytest 9.2.0, Pydantic 2.14.4 і langchain-core 1.8.5. Оригінальний `test_httpx_mocktransport` завершився з HTTP 404 через кутові дужки в `base_url`. Оригінальний тест Tenacity завершився з `RetryError` після трьох спроб і близько трьох секунд очікування. Виправлений набір пройшов усі 21 тест. Під час імпорту залежності LangSmith зафіксовано 17 попереджень про застарілий API `asyncio.iscoroutinefunction`. Зовнішніх HTTP-викликів не було.

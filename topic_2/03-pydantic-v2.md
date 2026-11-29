@@ -13,7 +13,7 @@
 
 > **💡 Важлива деталь.** За замовчуванням Pydantic ігнорує зайві поля (`extra="ignore"`). Для контракту, який має відхиляти зайві ключі, задайте `ConfigDict(extra="forbid")`.
 
-**Локальна перевірка прикладів.** Нижче наведено фактичні результати для Python 3.14.7 і Pydantic 2.14.4 (`pydantic-core` 2.50.5). Python-блоки можна виконати послідовно в одному процесі. Виклик сервісу пошуку в прикладі виходу замінено тестовою реалізацією.
+**Запуск прикладів.** Python-блоки із моделями можна виконати послідовно в одному процесі з Pydantic v2. Приклад пошуку використовує синтетичні дані. Для останнього прикладу з інструментами встановіть також `langchain-core`.
 
 ## **Що буде в JSON Schema**
 
@@ -38,6 +38,18 @@ print(schema["properties"]["city"]["minLength"])
 ['city'] False
 1
 ```
+
+### **Числові обмеження**
+
+| Pydantic `Field` | Значення | Ключ JSON Schema |
+| --- | --- | --- |
+| `gt=0` | Greater than (строго більше за 0) | `exclusiveMinimum: 0` |
+| `ge=0` | Greater than or equal to (не менше за 0) | `minimum: 0` |
+| `lt=10` | Less than (строго менше за 10) | `exclusiveMaximum: 10` |
+| `le=9` | Less than or equal to (не більше за 9) | `maximum: 9` |
+| `multiple_of=5` | Число має бути кратне 5, наприклад 0, 5, 10 | `multipleOf: 5` |
+
+У пошуку рейсів `Field(ge=1, le=9)` використовує включні межі для кількості дорослих, а `Field(ge=0)` допускає нульову межу ціни. [Pydantic — Numeric constraints](https://pydantic.dev/docs/validation/latest/concepts/fields/#numeric-constraints).
 
 ### **Обов’язковість, допустимість `None` і значення за замовчуванням**
 
@@ -131,11 +143,26 @@ adults=2 date=datetime.date(2027, 1, 15)
 
 **Вхід для пошуку рейсів**
 
-Для прикладу залишимо ключові поля із секції 02. У цій моделі застосунку дозволено і пропуск `max_price`, і явне `None`. Обидва означають пошук без цінового фільтра. У схемі аргументів із секції 02 явне JSON `null` для цього поля відхиляється. Поля `cabin` і `currency` тут опущено, а ціну подано в USD.
+У цій моделі є всі поля зі [схеми пошуку в секції 02](02-instrument-yak-kontrakt.md). `max_price` задає загальну межу для всіх дорослих у вибраній валюті. Пропуск поля та явне `None` вимикають фільтр. Валідація Pydantic може нормалізувати ввід і приводити типи, тому множина прийнятих сирих значень може відрізнятися від перевірки JSON Schema на стороні API.
+
+Декоратор застосовується до функції під час її визначення й може зареєструвати її або повернути заміну. Wrapper — функція-обгортка, яка викликає вихідну функцію й додає поведінку. `@classmethod` робить метод прив’язаним до класу, тому першим аргументом `normalize_iata` отримує `cls`. У цьому прикладі `@field_validator` реєструє метод для двох полів, а `@model_validator` — перевірку зв’язку між ними (cross-field validation).
+
+| Режим | Валідатор поля | Валідатор моделі |
+| --- | --- | --- |
+| `before` | Отримує сире значення до перевірки поля | Працює із сирим вводом для всієї моделі |
+| `after` | Отримує валідоване й типізоване значення | Отримує створену модель для перевірки інваріантів |
+| `plain` | Повертає значення без подальшої вбудованої перевірки типу поля | Недоступний |
+| `wrap` | Отримує handler і може викликати його, обробити виняток або повернути результат достроково | Дає такий самий контроль на рівні моделі |
+
+Для прикладу нижче послідовність така: **Raw input → Normalization → Built-in validation → Cross-field validation → Validated model**. `mode="before"` потрібен, щоб `kbp` стало `KBP` до перевірки `pattern`. Типовий `mode="after"` отримав би значення лише після успішної перевірки шаблону. `isinstance(value, str)` залишає нерядкові значення вбудованому валідатору. [Pydantic — Validators](https://pydantic.dev/docs/validation/latest/concepts/validators/).
 
 ```python
-from typing import Self
+from typing import Literal, Self
+
 from pydantic import field_validator, model_validator
+
+Cabin = Literal["economy", "premium_economy", "business", "first"]
+Currency = Literal["USD", "EUR", "UAH"]
 
 class SearchFlightsInput(BaseModel):
     """Пошук авіарейсів між двома аеропортами."""
@@ -145,7 +172,11 @@ class SearchFlightsInput(BaseModel):
     destination: str = Field(pattern=r"^[A-Z]{3}$", description="IATA-код прибуття")
     date: Date = Field(description="Дата вильоту у форматі YYYY-MM-DD")
     adults: int = Field(default=1, ge=1, le=9)
-    max_price: float | None = Field(default=None, ge=0, description="Верхня межа ціни в USD")
+    cabin: Cabin = Field(default="economy", description="Клас обслуговування")
+    currency: Currency = Field(default="USD", description="Валюта загальної ціни")
+    max_price: float | None = Field(
+        default=None, ge=0, description="Верхня межа загальної ціни у вибраній валюті"
+    )
 
     @field_validator("origin", "destination", mode="before")
     @classmethod
@@ -172,7 +203,7 @@ show_error(lambda: SearchFlightsInput.model_validate({**raw_args, "timezone": "U
 ```
 
 ```text
-{'origin': 'KBP', 'destination': 'WAW', 'date': '2027-01-15', 'adults': 1, 'max_price': None}
+{'origin': 'KBP', 'destination': 'WAW', 'date': '2027-01-15', 'adults': 1, 'cabin': 'economy', 'currency': 'USD', 'max_price': None}
 0.0
 None
 [((), 'value_error')]
@@ -191,17 +222,33 @@ None
 
 Застосунок може перевірити дані зовнішнього API перед тим, як повернути їх як успішний результат інструмента. Валідний об’єкт серіалізується у погоджений формат. Помилку даних обробляє застосунок.
 
+Тип у контракті має відповідати операціям над значенням. Запланована дата пошуку, локальний час у розкладі та фактичний момент вильоту мають різну семантику. Типізація допомагає перевіряти дані на межі API й працювати з ними в коді.
+
+| Тип | Семантика | Приклад |
+| --- | --- | --- |
+| `str` | Текст довільної форми | Назва авіакомпанії |
+| `date` | Календарна дата без часу | Дата пошуку за локальним календарем аеропорту |
+| `time` | Час доби без дати, з необов’язковим `tzinfo` | Щоденний час відкриття стійки |
+| `datetime` | Дата й час, із часовою інформацією або без неї | Значення з системи розкладів |
+| `timedelta` | Різниця між двома моментами або тривалість | Переліт тривалістю 90 хвилин |
+| `AwareDatetime` | Pydantic вимагає часову інформацію | Виліт `2027-01-15T23:30:00+02:00` |
+| `NaiveDatetime` | Pydantic вимагає відсутність часової інформації | Локальна мітка, для якої пояс зберігається окремо |
+
+У `FlightResult` використано `AwareDatetime`, щоб дані містили дату, час і UTC offset. Рейс може прибути наступного календарного дня. Для тривалості порівнюйте моменти, приведені до UTC. Для майбутніх локальних розкладів зберігайте також ідентифікатор зони IANA, наприклад `Europe/Warsaw`, та враховуйте правила переходу на літній час. Рядкові поля на кшталт `"09:00"` самі не дають інформації про дату й зону. [Python — datetime](https://docs.python.org/3/library/datetime.html) · [Pydantic — AwareDatetime](https://pydantic.dev/docs/validation/latest/api/pydantic/types/#pydantic.types.AwareDatetime).
+
 **Схема виходу**
 
 ```python
+from pydantic import AwareDatetime
+
 class FlightResult(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     airline: str
     flight_number: str
-    departure_time: str
-    arrival_time: str
-    price_usd: float = Field(ge=0)
+    departure_time: AwareDatetime
+    arrival_time: AwareDatetime
+    price: float = Field(ge=0)
 
 class SearchFlightsOutput(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -209,9 +256,12 @@ class SearchFlightsOutput(BaseModel):
     flights: list[FlightResult]
     total_found: int = Field(ge=0)
     search_date: Date
+    currency: Currency
 ```
 
 **Використання у реалізації інструмента**
+
+У сигнатурі `def search_flights(params: SearchFlightsInput) -> dict:` ім’я `params` — звичайний параметр. Анотація визначає очікуваний тип для розробника й аналізатора коду, а `-> dict` описує результат. Python сам не перевіряє ці анотації під час виклику. `SearchFlightsInput.model_validate(raw_args)` виконує runtime validation та повертає один об’єкт із полями, доступними через `params.origin`, `params.max_price` тощо. Для невалідних даних Pydantic піднімає `ValidationError`. У прикладі нижче другим аргументом передаємо залежність `external_api`, щоб замінити її в тесті.
 
 ```python
 def search_flights(params: SearchFlightsInput, external_api) -> dict:
@@ -220,37 +270,69 @@ def search_flights(params: SearchFlightsInput, external_api) -> dict:
         destination=params.destination,
         date=params.date,
         adults=params.adults,
+        cabin=params.cabin,
+        currency=params.currency,
         max_price=params.max_price,
     )
     out = SearchFlightsOutput.model_validate(raw)
     return out.model_dump(mode="json")
 
 class ExampleFlightAPI:
-    def search(self, *, origin, destination, date, adults, max_price):
-        return {
-            "flights": [{
+    """Тестовий набір з одним рейсом і двома місцями в economy."""
+    def search(self, *, origin, destination, date, adults, cabin, currency, max_price):
+        unit_prices = {"USD": 120, "EUR": 110, "UAH": 4800}
+        price = unit_prices[currency] * adults
+        flights = []
+        if (
+            (origin, destination, date) == ("KBP", "WAW", Date(2027, 1, 15))
+            and cabin == "economy"
+            and adults <= 2
+            and (max_price is None or price <= max_price)
+        ):
+            flights.append({
                 "airline": "Example Air",
                 "flight_number": "EX123",
-                "departure_time": "09:00",
-                "arrival_time": "10:30",
-                "price_usd": 120,
-            }],
-            "total_found": 1,
+                "departure_time": "2027-01-15T23:30:00+02:00",
+                "arrival_time": "2027-01-16T00:05:00+01:00",
+                "price": price,
+            })
+        return {
+            "flights": flights,
+            "total_found": len(flights),
             "search_date": date,
+            "currency": currency,
         }
 
-result = search_flights(params, ExampleFlightAPI())
+fixture_api = ExampleFlightAPI()
+result = search_flights(params, fixture_api)
 print(result)
-broken = {**result, "flights": [{**result["flights"][0], "price_usd": -1}]}
+budget = SearchFlightsInput.model_validate({**raw_args, "max_price": 100})
+assert search_flights(budget, fixture_api)["total_found"] == 0
+broken = {**result, "flights": [{**result["flights"][0], "price": -1}]}
 show_error(lambda: SearchFlightsOutput.model_validate(broken))
 ```
 
 ```text
-{'flights': [{'airline': 'Example Air', 'flight_number': 'EX123', 'departure_time': '09:00', 'arrival_time': '10:30', 'price_usd': 120.0}], 'total_found': 1, 'search_date': '2027-01-15'}
-[(('flights', 0, 'price_usd'), 'greater_than_equal')]
+{'flights': [{'airline': 'Example Air', 'flight_number': 'EX123', 'departure_time': '2027-01-15T23:30:00+02:00', 'arrival_time': '2027-01-16T00:05:00+01:00', 'price': 120.0}], 'total_found': 1, 'search_date': '2027-01-15', 'currency': 'USD'}
+[(('flights', 0, 'price'), 'greater_than_equal')]
 ```
 
-`model_dump(mode="json")` повертає JSON-сумісний словник. `model_dump_json()` повертає рядок JSON. У цьому прикладі поля часу мають тип `str` і перевіряються як рядки. Календарна перевірка застосовується до `search_date`, оголошеного як `date`. На межі інструмента перетворіть очікуваний `ValidationError` у погоджений формат помилки.
+`model_dump(mode="json")` повертає JSON-сумісний словник. `model_dump_json()` повертає рядок JSON. У тестовому сервісі маршрут і дата вибирають рейс, клас і кількість пасажирів визначають доступність, а валюта й кількість пасажирів визначають загальну ціну. `max_price` фільтрує саме цю ціну, включно з межею `0`. Розклад і тарифи синтетичні. Для виробничих розрахунків грошей окремо визначають представлення суми, наприклад цілими одиницями найменшого номіналу або `Decimal`.
+
+Голий `raise` в `except ValidationError` повторно піднімає виняток. Структурований контейнер створює код межі інструмента. Помилку вводу варто відрізняти від невалідної відповіді залежності.
+
+```python
+def run_flight_search(raw_args: dict, external_api) -> dict:
+    try:
+        params = SearchFlightsInput.model_validate(raw_args)
+    except ValidationError:
+        return {"ok": False, "error": {"code": "invalid_arguments"}}
+
+    try:
+        return {"ok": True, "data": search_flights(params, external_api)}
+    except ValidationError:
+        return {"ok": False, "error": {"code": "invalid_upstream_payload"}}
+```
 
 ## **Практичні агентні деталі: закритість схеми, витоки, сумісність**
 
@@ -279,6 +361,41 @@ True False
 ```
 
 **Сумісність зі structured output і tools у LangChain.** У `create_agent` Pydantic-модель може описувати структуровану відповідь, доступну як `structured_response`. Залежно від можливостей моделі та інтеграції LangChain використовує `ProviderStrategy` або `ToolStrategy`. Для опису входу інструмента можна скористатися підказками типів і докстрінгом або передати Pydantic-модель як `args_schema`. Таку модель LangChain може використати для перевірки аргументів перед запуском функції. Формат відповіді, валідація аргументів і перевірка результату інструмента залишаються окремими етапами.
+
+### **Реєстрація інструмента з `StructuredTool`**
+
+`StructuredTool.from_function()` із `langchain_core.tools` реєструє callable. `args_schema` вказує, які поля LangChain публікує як контракт входу та яку Pydantic-модель використовує для його перевірки. При передачі словника LangChain викликає Python-функцію з полями як keyword arguments. Тому функція з одним аргументом `params` потребує адаптера. `external_api` передаємо через замикання, поза схемою. `idempotency_key` чи інші внутрішні параметри також можна передавати прикладним кодом, коли вони не належать до моделі.
+
+```python
+from langchain_core.tools import StructuredTool, tool
+
+def register_flight_tool(external_api):
+    def invoke_search(**kwargs) -> dict:
+        """Повернути доступні рейси з цінами для всіх зазначених дорослих."""
+        return run_flight_search(kwargs, external_api)
+
+    return StructuredTool.from_function(
+        func=invoke_search,
+        name="search_flights",
+        args_schema=SearchFlightsInput,
+    )
+
+@tool(parse_docstring=True)
+def count_travelers(adults: int, children: int = 0) -> int:
+    """Порахувати кількість пасажирів.
+
+    Args:
+        adults: Кількість дорослих.
+        children: Кількість дітей.
+    """
+    return adults + children
+
+flight_tool = register_flight_tool(fixture_api)
+assert flight_tool.invoke(raw_args)["data"]["total_found"] == 1
+assert count_travelers.invoke({"adults": 2}) == 2
+```
+
+У варіанті з `@tool` LangChain виводить схему з імен параметрів, type hints і значень за замовчуванням. Докстрінг дає опис інструмента, а `parse_docstring=True` читає описи параметрів у стилі Google. З явною схемою `SearchFlightsInput` є Single Source of Truth (SSOT, єдиним джерелом істини) для форми аргументів у цьому адаптері. Повторну перевірку в `run_flight_search` може виконувати й звичайний Python-клієнт цього прикладу. JSON Schema, яку бачить LLM, не відтворює довільний Python-код валідатора. Помилки перевірки в самому LangChain виникають до виклику адаптера й обробляються політикою фреймворку. [LangChain — Tools](https://docs.langchain.com/oss/python/langchain/tools) · [LangChain — StructuredTool](https://reference.langchain.com/python/langchain-core/tools/structured/StructuredTool).
 
 <div id="k7o0q">
 

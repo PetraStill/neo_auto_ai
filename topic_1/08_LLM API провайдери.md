@@ -28,6 +28,12 @@
 
 **Встановлення** — `python -m pip install -U openai`. Для прикладу з розбором відповіді потрібен також Pydantic 2. Клієнт зчитує `OPENAI_API_KEY`.
 
+### Додаткове пояснення — підписка ChatGPT і доступ до OpenAI API
+
+**Питання.** Чи дає підписка ChatGPT ключ та оплачені виклики OpenAI API?
+
+**Пояснення.** ChatGPT і OpenAI API мають окремі налаштування оплати. Ключ створюють на API-платформі для відповідного проєкту. Для викликів також потрібні доступ до вибраної моделі й налаштований білінг або доступні API-кредити. [OpenAI — ChatGPT та API billing](https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform).
+
 ## **Приклад.** **Chat Completions API з function calling**
 
 У цьому прикладі один раунд викликів завершується відповіддю з `tool_choice="none"`. Якщо потрібен багатоетапний агент, повторний виклик інструмента обробляють у циклі з лімітом. [OpenAI — Function calling](https://developers.openai.com/api/docs/guides/function-calling?api-mode=chat).
@@ -120,6 +126,14 @@ if follow_up.status == "completed" and follow_up.output_text:
 else:
     print(f"Повну текстову відповідь не отримано: {follow_up.status}")
 ```
+
+### Додаткове пояснення — choices, tool_calls і Responses API
+
+**Питання.** Що означають `choices` і `tool_calls` та де шукати виклики функцій у кожному API?
+
+**Пояснення.** У Chat Completions `choices` — масив варіантів відповіді. Один варіант може містити кілька запитів інструментів у `message.tool_calls`. Застосунок читає `function.name` і декодує JSON-рядок `function.arguments`. Після виконання він додає повідомлення з `role="tool"` і `tool_call_id`.
+
+У Responses API відповідь складається з різнотипних елементів `response.output`. Клієнтська функція має `type="function_call"` з полями `name`, `arguments` і `call_id`. Застосунок повертає елемент `type="function_call_output"` з відповідним `call_id` та `output`. При ручному складанні історії для reasoning-моделі разом із результатами інструментів передають елементи міркування з попередньої відповіді, якщо модель їх повернула. [OpenAI — Function calling](https://developers.openai.com/api/docs/guides/function-calling), [OpenAI — Migration to Responses](https://developers.openai.com/api/docs/guides/migrate-to-responses).
 
 ## **Приклад.** **Structured Outputs із Pydantic**
 

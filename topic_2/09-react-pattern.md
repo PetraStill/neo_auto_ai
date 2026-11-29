@@ -55,6 +55,28 @@ ReAct (Reasoning + Acting) — підхід, який Yao та співавто�
 
 Для незалежних запитів сумісна модель може сформувати кілька викликів в одному `AIMessage`. `ToolNode` підтримує паралельне виконання та повертає результат із відповідним ID для кожного виклику. У цьому прикладі виклики послідовні, щоб було видно оновлення стану. Кількість звернень до моделі залежить від того, як вона групує виклики, і від можливостей інтеграції. [LangChain — Models](https://docs.langchain.com/oss/python/langchain/models) · [LangGraph — ToolNode](https://reference.langchain.com/python/langgraph.prebuilt/tool_node/ToolNode)
 
+### **Orchestrator, runtime і дані агента**
+
+| Компонент | Відповідальність |
+| --- | --- |
+| LLM (Large Language Model) | Інтерпретує контекст, пропонує дію й аргументи або формує відповідь |
+| Orchestrator | Керує workflow, маршрутизацією, залежностями, паралельними гілками, станом та відновленням. Може призупинити виконання для human-in-the-loop, наприклад підтвердження платежу |
+| Runtime | Запускає вузли й функції, застосовує перевірки, тайм-аути та політику помилок, повертає результати або коди збоїв |
+| Tool | Реалізує операцію через визначений контракт. Може працювати із зовнішнім API, базою даних чи локальним кодом |
+| State | Дані, потрібні для поточного виконання, наприклад messages, лічильники, результати кроків і причина зупинки. Checkpoint може зберегти цей стан для відновлення |
+| Memory | Дані, які агент повторно використовує для наступних рішень. У межах однієї розмови це може бути історія зі state, а між сесіями — збережені вподобання або доступна для пошуку інформація |
+
+Оркестрація та runtime — ролі, які можуть існувати в одному процесі або фреймворку. Наприклад, у LangGraph граф визначає маршрути й схему стану, а рушій виконує вузли й застосовує оновлення. У великій системі керування воркфлоу, ізольоване виконання інструмента й виклик моделі можуть належати різним сервісам. [LangGraph — Graph API](https://docs.langchain.com/oss/python/langgraph/graph-api) · [LangGraph — Interrupts](https://docs.langchain.com/oss/python/langgraph/interrupts) · [LangGraph — Memory](https://docs.langchain.com/oss/python/langgraph/add-memory).
+
+| Система | Приклад оркестрації |
+| --- | --- |
+| [LangGraph](https://docs.langchain.com/oss/python/langgraph/graph-api) | Граф агентних вузлів із state, reducers, умовними переходами та циклами |
+| [CrewAI Flows](https://docs.crewai.com/en/concepts/flows) | Воркфлоу агентів і коду, що реагує на події й передає стан між кроками |
+| [Temporal](https://docs.temporal.io/workflows) | Довготривалий застосунковий процес із відновленням виконання. Наприклад, резервування, оплата та звірення статусу |
+| [Apache Airflow](https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/overview.html) | Планові batch-процеси з DAG, наприклад отримання даних і перерахунок звіту |
+| [Kubernetes](https://kubernetes.io/docs/concepts/overview/) | Оркестрація контейнерів і сервісів. Наприклад, запуск і масштабування реплік inference API |
+| [Kubeflow Pipelines](https://www.kubeflow.org/docs/components/pipelines/overview/) | ML-воркфлоу на Kubernetes, наприклад підготовка даних, навчання, оцінювання й передавання артефактів |
+
 ## **Реалізація ReAct у LangChain та LangGraph**
 
 У LangChain `@tool` може взяти назву й опис із функції та вивести схему аргументів з анотацій. Опис окремих параметрів із докстрінга у форматі Google Style можна розбирати через `parse_docstring=True`. Для явного контракту можна передати Pydantic-модель через `args_schema`. Перевіряйте її сумісність із сигнатурою функції й підмножиною JSON Schema в API провайдера. [LangChain — Tools](https://docs.langchain.com/oss/python/langchain/tools) · [LangChain — tool](https://reference.langchain.com/python/langchain-core/tools/convert/tool)
@@ -156,9 +178,24 @@ human → ai → tool → ai → tool → ai
 
 ## **ReAct з нуля на LangGraph**
 
+`StateGraph(WeatherState)` використовує **State Schema** як спільний контракт даних між вузлами. Вузол отримує поточний стан і може повернути лише змінені ключі. Для ключів без власного reducer звичайне оновлення замінює попереднє значення. Коли паралельні вузли оновлюють один ключ в одному супер-кроці, потрібен reducer, здатний об’єднати значення, або окремі ключі. LangGraph підтримує `TypedDict`, `dataclass` і Pydantic `BaseModel` як схеми стану. Pydantic-модель може виконувати runtime validation на межі, де створюється або перевіряється її екземпляр. Для критичних даних перевіряйте межі конкретного графа. [LangGraph — State and reducers](https://docs.langchain.com/oss/python/langgraph/graph-api#state).
+
+| Представлення | Що дає |
+| --- | --- |
+| `dict` | Словник із довільними ключами. Сам не контролює структуру запису |
+| `TypedDict` | Типізований контракт для іменованих ключів. Екземпляр під час виконання є звичайним словником без вбудованої перевірки |
+| `dataclass` | Клас з атрибутами й автоматично згенерованими методами, зокрема `__init__`. Анотації не валідуються автоматично |
+| Pydantic `BaseModel` | Модель даних із перевіркою та серіалізацією. Режим валідації може дозволяти приведення типів |
+
+mypy та Pyright перевіряють анотації статично, до запуску програми. Runtime validation перевіряє фактичні дані, зокрема отримані від моделі чи зовнішнього API. [Python — TypedDict](https://docs.python.org/3/library/typing.html#typing.TypedDict) · [Python — dataclasses](https://docs.python.org/3/library/dataclasses.html) · [mypy](https://mypy.readthedocs.io/en/stable/) · [Pyright](https://github.com/microsoft/pyright).
+
 У `WeatherState` поле `messages` накопичує історію. Редюсер `add_messages` додає нові повідомлення та замінює повідомлення з тим самим ID. Це ID самого повідомлення. Пара запиту й результату зіставляється окремо через ID у `tool_calls` та `ToolMessage.tool_call_id`. [LangGraph — add_messages](https://reference.langchain.com/python/langgraph/graph/message/add_messages) · [LangChain — Messages](https://docs.langchain.com/oss/python/langchain/messages)
 
-Після вузла `agent` умовний перехід веде до `tools`, якщо вузол зберіг запит на виклик для виконання. `ToolNode` читає останнє `AIMessage`, запускає зареєстрований інструмент із переданими аргументами, й для звичайного результату повертає оновлення `{"messages": [ToolMessage(...)]}`. Редюсер застосовує оновлення, а ребро `tools → agent` повертає керування моделі. У прикладі `handle_tool_errors=False` задає явну політику поширення винятків виконання. У поточному довіднику типова політика `ToolNode` перетворює помилки аргументів на повідомлення інструмента та пропускає винятки виконання. [LangGraph — ToolNode](https://reference.langchain.com/python/langgraph.prebuilt/tool_node/ToolNode)
+Після вузла `agent` умовний перехід веде до `tools`, якщо вузол зберіг запит на виклик для виконання. `ToolNode` читає останнє `AIMessage` і для звичайного результату повертає оновлення `{"messages": [ToolMessage(...)]}`. Редюсер застосовує оновлення, а ребро `tools → agent` повертає керування моделі. У прикладі `handle_tool_errors=False` задає явну політику поширення винятків виконання. У поточному довіднику типова політика `ToolNode` перетворює помилки аргументів на повідомлення інструмента та пропускає винятки виконання. [LangGraph — ToolNode](https://reference.langchain.com/python/langgraph.prebuilt/tool_node/ToolNode)
+
+`@tool` реєструє Python-функцію як інструмент LangChain. `bind_tools()` передає сумісній моделі визначення доступних інструментів. Модель повертає `AIMessage`, у якому `tool_calls` містить розібрані запити з іменами, аргументами та ID. `langgraph.prebuilt.tools_condition` може спрямувати граф до вузла `tools` за наявності таких викликів, інакше до завершення. Нижче використано власний router, який також враховує причини зупинки.
+
+`langgraph.prebuilt.ToolNode` шукає назву в реєстрі, передає аргументи зареєстрованому інструменту й повертає звичайний результат як `ToolMessage` із відповідним `tool_call_id`. Декілька викликів він може виконувати паралельно. Воркфлоу має визначати, які дії незалежні, та обробляти частковий успіх. Власна обгортка може застосувати політику дозволів до виклику й перетворити очікувані помилки на повідомлення. Такий **Separation of Concerns** (розподіл відповідальності) дає змогу окремо тестувати вибір дії, маршрут і виконання. [LangChain — Tools](https://docs.langchain.com/oss/python/langchain/tools) · [LangGraph — ToolNode](https://reference.langchain.com/python/langgraph.prebuilt/tool_node/ToolNode).
 
 ```python
 from typing import Annotated, NotRequired, TypedDict
@@ -218,9 +255,11 @@ def build_graph(model, *, max_model_calls=3):
 
 ```mermaid
 flowchart LR
-    Start([START]) --> Agent[agent]
-    Agent -->|Є запит на виконання| Tools[tools]
-    Tools -->|Результат у messages| Agent
+    Start([START]) --> Agent["agent (LLM)"]
+    Agent -->|AIMessage.tool_calls| Tools[ToolNode]
+    Tools --> Execute[Виконання інструмента]
+    Execute --> Result[ToolMessage]
+    Result -->|Оновлення messages| Agent
     Agent -->|Є причина завершення| End([END])
 ```
 

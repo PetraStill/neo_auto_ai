@@ -1,0 +1,101 @@
+[
+  {
+    "timestamp": "2026-11-29T18:11:39Z",
+    "city": "Paris",
+    "hotel_name": "Hotel Lumiere",
+    "check_in": "2027-03-10",
+    "nights": 3,
+    "guests": 2,
+    "total_cost": 450.0
+  },
+  {
+    "timestamp": "2026-11-29T18:11:42Z",
+    "city": "Paris",
+    "hotel_name": "Hotel Lumiere",
+    "check_in": "2027-03-10",
+    "nights": 2,
+    "guests": 2,
+    "total_cost": 320.0
+  },
+  {
+    "timestamp": "2026-11-29T18:20:36Z",
+    "city": "Paris",
+    "hotel_name": "Hotel Lumiere",
+    "check_in": "2027-03-10",
+    "nights": 3,
+    "guests": 2,
+    "total_cost": 450.0
+  },
+  {
+    "timestamp": "2026-11-29T18:20:39Z",
+    "city": "Paris",
+    "hotel_name": "Hotel Lumiere",
+    "check_in": "2027-03-10",
+    "nights": 2,
+    "guests": 2,
+    "total_cost": 320.0
+  },
+  {
+    "timestamp": "2026-11-29T18:59:19Z",
+    "city": "Paris",
+    "hotel_name": "Hotel Lumiere",
+    "check_in": "2027-03-10",
+    "nights": 3,
+    "guests": 2,
+    "total_cost": 450.0
+  },
+  {
+    "timestamp": "2026-11-29T18:59:22Z",
+    "city": "Paris",
+    "hotel_name": "Hotel Lumiere",
+    "check_in": "2027-03-10",
+    "nights": 2,
+    "guests": 2,
+    "total_cost": 320.0
+  },
+  {
+    "timestamp": "2026-11-29T18:59:34Z",
+    "city": "Paris",
+    "hotel_name": "Hotel Lumiere",
+    "check_in": "2027-03-10",
+    "nights": 3,
+    "guests": 2,
+    "total_cost": 450.0
+  },
+  {
+    "timestamp": "2026-11-29T19:12:10Z",
+    "city": "Paris",
+    "hotel_name": "Hotel Lumiere",
+    "check_in": "2027-03-10",
+    "nights": 3,
+    "guests": 2,
+    "total_cost": 450.0
+  },
+  {
+    "timestamp": "2026-11-29T19:12:12Z",
+    "city": "Paris",
+    "hotel_name": "Hotel Lumiere",
+    "check_in": "2027-03-10",
+    "nights": 2,
+    "guests": 2,
+    "total_cost": 320.0
+  },
+  {
+    "timestamp": "2026-11-29T19:16:39Z",
+    "city": "Paris",
+    "hotel_name": "Hotel Lumiere",
+    "check_in": "2027-03-10",
+    "nights": 3,
+    "guests": 2,
+    "total_cost": 450.0
+  },
+  {
+    "timestamp": "2026-11-29T19:16:42Z",
+    "city": "Paris",
+    "hotel_name": "Hotel Lumiere",
+    "check_in": "2027-03-10",
+    "nights": 2,
+    "guests": 2,
+    "total_cost": 320.0
+  }
+]
