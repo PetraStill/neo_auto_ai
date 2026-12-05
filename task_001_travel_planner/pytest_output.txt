@@ -1,0 +1,49 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.7, pytest-8.4.2, pluggy-1.7.0 -- /Users/cordial/Documents/neo/autonomousAIagents/.venv_hw2/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/cordial/Documents/neo/autonomousAIagents
+plugins: langsmith-0.16.2, platformdirs-4.14.9, anyio-4.16.0
+collecting ... collected 34 items
+
+task_001_travel_planner/tests/test_hitl.py::test_hitl_interrupt_before_risky PASSED [  2%]
+task_001_travel_planner/tests/test_hitl.py::test_hitl_approve_after_long_pause_not_timed_out PASSED [  5%]
+task_001_travel_planner/tests/test_hitl.py::test_hitl_reject_after_long_pause_not_timed_out PASSED [  8%]
+task_001_travel_planner/tests/test_plan_execute.py::test_executor_receives_global_goal_in_prompt PASSED [ 11%]
+task_001_travel_planner/tests/test_plan_execute.py::test_replanner_aggregates_all_results_when_plan_done PASSED [ 14%]
+task_001_travel_planner/tests/test_plan_execute.py::test_replanner_blocks_premature_finish_when_required_parts_missing PASSED [ 17%]
+task_001_travel_planner/tests/test_react.py::test_react_basic_cycle PASSED [ 20%]
+task_001_travel_planner/tests/test_react.py::test_react_loop_detection PASSED [ 23%]
+task_001_travel_planner/tests/test_react.py::test_validation_error_is_json_inside_graph PASSED [ 26%]
+task_001_travel_planner/tests/test_react.py::test_timeout_stop_reason_when_time_exceeded_before_tools PASSED [ 29%]
+task_001_travel_planner/tests/test_react.py::test_hitl_pause_time_not_counted_in_timeout PASSED [ 32%]
+task_001_travel_planner/tests/test_schemas.py::test_weather_valid PASSED [ 35%]
+task_001_travel_planner/tests/test_schemas.py::test_weather_valid_ua_city_alias PASSED [ 38%]
+task_001_travel_planner/tests/test_schemas.py::test_weather_invalid_city PASSED [ 41%]
+task_001_travel_planner/tests/test_schemas.py::test_weather_date_too_far PASSED [ 44%]
+task_001_travel_planner/tests/test_schemas.py::test_currency_valid PASSED [ 47%]
+task_001_travel_planner/tests/test_schemas.py::test_currency_same_codes_invalid PASSED [ 50%]
+task_001_travel_planner/tests/test_schemas.py::test_attraction_invalid_category PASSED [ 52%]
+task_001_travel_planner/tests/test_schemas.py::test_budget_valid PASSED  [ 55%]
+task_001_travel_planner/tests/test_schemas.py::test_budget_negative_cost_invalid PASSED [ 58%]
+task_001_travel_planner/tests/test_schemas.py::test_distance_same_city_invalid PASSED [ 61%]
+task_001_travel_planner/tests/test_schemas.py::test_booking_valid PASSED [ 64%]
+task_001_travel_planner/tests/test_schemas.py::test_booking_invalid_range PASSED [ 67%]
+task_001_travel_planner/tests/test_tools.py::test_weather_lookup_ok PASSED [ 70%]
+task_001_travel_planner/tests/test_tools.py::test_weather_lookup_ua_city_alias_ok PASSED [ 73%]
+task_001_travel_planner/tests/test_tools.py::test_currency_converter_ok PASSED [ 76%]
+task_001_travel_planner/tests/test_tools.py::test_budget_calculator_ok PASSED [ 79%]
+task_001_travel_planner/tests/test_tools.py::test_distance_calculator_error PASSED [ 82%]
+task_001_travel_planner/tests/test_tools.py::test_attraction_search_ok PASSED [ 85%]
+task_001_travel_planner/tests/test_tools.py::test_booking_confirm_ok PASSED [ 88%]
+task_001_travel_planner/tests/test_tools.py::test_booking_confirm_idempotent PASSED [ 91%]
+task_001_travel_planner/tests/test_tools.py::test_validation_error_is_json PASSED [ 94%]
+task_001_travel_planner/tests/test_tools.py::test_search_knowledge_ok PASSED [ 97%]
+task_001_travel_planner/tests/test_tools.py::test_search_knowledge_validation_error_is_json PASSED [100%]
+
+=============================== warnings summary ===============================
+.venv_hw2/lib/python3.14/site-packages/chromadb/telemetry/opentelemetry/__init__.py:128
+  /Users/cordial/Documents/neo/autonomousAIagents/.venv_hw2/lib/python3.14/site-packages/chromadb/telemetry/opentelemetry/__init__.py:128: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    if asyncio.iscoroutinefunction(f):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 34 passed, 1 warning in 1.78s =========================

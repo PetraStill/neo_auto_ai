@@ -1,0 +1,11 @@
+{
+  "scenario": "approve",
+  "thread_id": "approve-20261205_171046",
+  "pending_calls": [
+    "booking_confirm"
+  ],
+  "bookings_before": 0,
+  "bookings_after": 1,
+  "changed_storage": true,
+  "final_message": "Бронювання підтверджено."
+}

@@ -1,0 +1,10 @@
+{
+  "phase": "start",
+  "thread_id": "persist-20261205_171046",
+  "last_message": "",
+  "next_nodes": [
+    "risky_tools"
+  ],
+  "has_interrupt": true,
+  "history_len": 3
+}

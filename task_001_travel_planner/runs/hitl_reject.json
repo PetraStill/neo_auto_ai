@@ -1,0 +1,11 @@
+{
+  "scenario": "reject",
+  "thread_id": "reject-20261205_171046",
+  "pending_calls": [
+    "booking_confirm"
+  ],
+  "bookings_before": 1,
+  "bookings_after": 1,
+  "changed_storage": false,
+  "final_message": "Операцію відхилено оператором."
+}

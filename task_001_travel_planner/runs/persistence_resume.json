@@ -1,0 +1,9 @@
+{
+  "phase": "resume",
+  "thread_id": "persist-20261205_171046",
+  "last_message": "Бронювання виконано.",
+  "next_nodes": [],
+  "bookings_before": 1,
+  "bookings_after": 2,
+  "created_bookings": 1
+}

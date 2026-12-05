@@ -1,0 +1,180 @@
+[
+  {
+    "step": 1,
+    "node": "agent",
+    "duration_sec": 2.913,
+    "tool_calls": [
+      "weather_lookup",
+      "attraction_search",
+      "attraction_search",
+      "attraction_search",
+      "attraction_search"
+    ],
+    "timestamp": "2026-12-05T16:21:02.742986+00:00"
+  },
+  {
+    "step": 1,
+    "node": "tool",
+    "tool": "weather_lookup",
+    "args": {
+      "city": "Барселона",
+      "date": "2026-12-06"
+    },
+    "result": "{\"status\": \"ok\", \"data\": {\"city\": \"Barcelona\", \"date\": \"2026-12-06\", \"temperature_c\": 19, \"condition\": \"сонячно\", \"source\": \"primary\"}}",
+    "success": true,
+    "timeout_left_sec": 117.081,
+    "timestamp": "2026-12-05T16:21:02.747057+00:00"
+  },
+  {
+    "step": 1,
+    "node": "tool",
+    "tool": "attraction_search",
+    "args": {
+      "city": "Барселона",
+      "category": "history"
+    },
+    "result": "{\"status\": \"ok\", \"data\": {\"city\": \"Barcelona\", \"category\": \"history\", \"places\": [\"Саграда Фамілія\", \"Готичний квартал\", \"Casa Batllo\"], \"count\": 3}}",
+    "success": true,
+    "timeout_left_sec": 117.078,
+    "timestamp": "2026-12-05T16:21:02.747472+00:00"
+  },
+  {
+    "step": 1,
+    "node": "tool",
+    "tool": "attraction_search",
+    "args": {
+      "city": "Барселона",
+      "category": "museum"
+    },
+    "result": "{\"status\": \"ok\", \"data\": {\"city\": \"Barcelona\", \"category\": \"museum\", \"places\": [\"Музей Пікассо\", \"MNAC\", \"MACBA\", \"CosmoCaixa\", \"Moco Museum\"], \"count\": 5}}",
+    "success": true,
+    "timeout_left_sec": 117.078,
+    "timestamp": "2026-12-05T16:21:02.747694+00:00"
+  },
+  {
+    "step": 1,
+    "node": "tool",
+    "tool": "attraction_search",
+    "args": {
+      "city": "Барселона",
+      "category": "nature"
+    },
+    "result": "{\"status\": \"ok\", \"data\": {\"city\": \"Barcelona\", \"category\": \"nature\", \"places\": [\"Парк Гуель\", \"Montjuic\", \"Пляж Barceloneta\", \"Ciutadella\", \"Bunkers del Carmel\"], \"count\": 5}}",
+    "success": true,
+    "timeout_left_sec": 117.077,
+    "timestamp": "2026-12-05T16:21:02.747902+00:00"
+  },
+  {
+    "step": 1,
+    "node": "tool",
+    "tool": "attraction_search",
+    "args": {
+      "city": "Барселона",
+      "category": "food"
+    },
+    "result": "{\"status\": \"ok\", \"data\": {\"city\": \"Barcelona\", \"category\": \"food\", \"places\": [\"La Boqueria\", \"El Born тапас-бари\", \"Mercat de Sant Antoni\"], \"count\": 3}}",
+    "success": true,
+    "timeout_left_sec": 117.077,
+    "timestamp": "2026-12-05T16:21:02.748101+00:00"
+  },
+  {
+    "step": 2,
+    "node": "agent",
+    "duration_sec": 1.153,
+    "tool_calls": [
+      "currency_converter"
+    ],
+    "timestamp": "2026-12-05T16:21:03.901467+00:00"
+  },
+  {
+    "step": 2,
+    "node": "tool",
+    "tool": "currency_converter",
+    "args": {
+      "amount": 1400,
+      "from_currency": "EUR",
+      "to_currency": "UAH"
+    },
+    "result": "{\"status\": \"ok\", \"data\": {\"amount\": 1400.0, \"from_currency\": \"EUR\", \"to_currency\": \"UAH\", \"converted_amount\": 63636.36, \"source\": \"primary\"}}",
+    "success": true,
+    "timeout_left_sec": 115.923,
+    "timestamp": "2026-12-05T16:21:03.903556+00:00"
+  },
+  {
+    "step": 3,
+    "node": "agent",
+    "duration_sec": 1.435,
+    "tool_calls": [
+      "currency_converter"
+    ],
+    "timestamp": "2026-12-05T16:21:05.345850+00:00"
+  },
+  {
+    "step": 3,
+    "node": "tool",
+    "tool": "currency_converter",
+    "args": {
+      "amount": 860,
+      "from_currency": "EUR",
+      "to_currency": "UAH"
+    },
+    "result": "{\"status\": \"ok\", \"data\": {\"amount\": 860.0, \"from_currency\": \"EUR\", \"to_currency\": \"UAH\", \"converted_amount\": 39090.91, \"source\": \"primary\"}}",
+    "success": true,
+    "timeout_left_sec": 114.476,
+    "timestamp": "2026-12-05T16:21:05.351312+00:00"
+  },
+  {
+    "step": 4,
+    "node": "agent",
+    "duration_sec": 3.382,
+    "tool_calls": [
+      "budget_calculator"
+    ],
+    "timestamp": "2026-12-05T16:21:08.735055+00:00"
+  },
+  {
+    "step": 4,
+    "node": "tool",
+    "tool": "budget_calculator",
+    "args": {
+      "items": [
+        {
+          "name": "Переліт (2 особи, RT)",
+          "cost": 63636.36
+        },
+        {
+          "name": "Житло 3 ночі (середній готель/апарт)",
+          "cost": 39090.91
+        },
+        {
+          "name": "Транспорт у місті (T-casual/метро/аеропорт)",
+          "cost": 4500
+        },
+        {
+          "name": "Харчування (3 дні, 2 особи)",
+          "cost": 9000
+        },
+        {
+          "name": "Квитки/музеї (Sagrada+Park Güell+1 музей)",
+          "cost": 7000
+        },
+        {
+          "name": "Непередбачене (10%)",
+          "cost": 12322
+        }
+      ],
+      "currency": "UAH"
+    },
+    "result": "{\"status\": \"ok\", \"data\": {\"items_count\": 6, \"total\": 135549.27, \"currency\": \"UAH\"}}",
+    "success": true,
+    "timeout_left_sec": 111.088,
+    "timestamp": "2026-12-05T16:21:08.738297+00:00"
+  },
+  {
+    "step": 5,
+    "node": "agent",
+    "duration_sec": 8.928,
+    "tool_calls": [],
+    "timestamp": "2026-12-05T16:21:17.667389+00:00"
+  }
+]
