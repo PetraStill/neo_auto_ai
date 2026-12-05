@@ -11,3 +11,4 @@ __pycache__/
 task_001_travel_planner/*.db
 task_001_travel_planner/chroma_db/
 task_001_travel_planner/bookings.before_*.json
+/retest_state_*.db
