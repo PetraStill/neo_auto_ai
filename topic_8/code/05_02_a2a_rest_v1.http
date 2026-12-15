@@ -1,0 +1,73 @@
+# ── A2A HTTP+JSON/REST binding: приклад взаємодії ──────────────────
+
+###
+
+# 1. Discovery
+GET /.well-known/agent-card.json HTTP/1.1
+Host: analytics.example.com
+
+###
+
+# 2. Send message / create task
+POST /a2a/message:send HTTP/1.1
+Host: analytics.example.com
+Content-Type: application/a2a+json
+A2A-Version: 1.0
+Authorization: Bearer <ANALYTICS_ACCESS_TOKEN>
+
+{
+  "message": {
+    "role": "ROLE_USER",
+    "parts": [
+      {
+        "text": "Проаналізуй продажі за Q1 2026"
+      }
+    ],
+    "messageId": "msg-001"
+  }
+}
+
+###
+
+# 3. Альтернатива кроку 2: окрема задача з потоковими оновленнями.
+POST /a2a/message:stream HTTP/1.1
+Host: analytics.example.com
+Content-Type: application/a2a+json
+A2A-Version: 1.0
+Authorization: Bearer <ANALYTICS_ACCESS_TOKEN>
+
+{
+  "message": {
+    "role": "ROLE_USER",
+    "parts": [
+      {
+        "text": "Проаналізуй продажі за Q1 2026"
+      }
+    ],
+    "messageId": "msg-002"
+  }
+}
+
+###
+
+# 4. Get task status
+GET /a2a/tasks/task-12345 HTTP/1.1
+Host: analytics.example.com
+A2A-Version: 1.0
+Authorization: Bearer <ANALYTICS_ACCESS_TOKEN>
+
+###
+
+# 5. Підписка на активну задачу (сервер підтримує streaming).
+POST /a2a/tasks/task-12345:subscribe HTTP/1.1
+Host: analytics.example.com
+A2A-Version: 1.0
+Authorization: Bearer <ANALYTICS_ACCESS_TOKEN>
+
+###
+
+# 6. Запит на скасування активної задачі.
+POST /a2a/tasks/task-12345:cancel HTTP/1.1
+Host: analytics.example.com
+A2A-Version: 1.0
+Authorization: Bearer <ANALYTICS_ACCESS_TOKEN>

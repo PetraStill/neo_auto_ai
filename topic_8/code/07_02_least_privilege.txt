@@ -1,0 +1,8 @@
+# PostgreSQL
+# Надмірні права: власник або адміністратор робочої бази.
+# Навчальний варіант: роль, яка може читати лише аналітичне подання.
+postgresql://analytics_reader:REPLACE_LOCALLY@localhost:5432/analytics
+
+# Файловий процес
+# Надайте лише окремий каталог із тестовими даними.
+mcp-server-filesystem /absolute/path/to/readonly-workspace

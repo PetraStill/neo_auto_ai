@@ -1,0 +1,15 @@
+{
+  "status": "ok",
+  "answer": "Маршрут для Lisbon підготовлено. Погода на 2027-03-11: вітряно. Атракції: Belem Tower, Jeronimos Monastery, Alfama. Бюджет: 27272.73 UAH.",
+  "missing_tools": [],
+  "completed_tools": [
+    "attraction_search",
+    "currency_convert",
+    "weather_lookup"
+  ],
+  "booking": null,
+  "tokens": 2518,
+  "trace_file": "runs/trace_crewai.json",
+  "trace_id": "2b3b9865-b2a0-47f9-8af4-2da248d3a12e",
+  "time_sec": 23.893
+}

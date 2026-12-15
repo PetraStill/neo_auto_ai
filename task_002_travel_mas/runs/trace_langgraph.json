@@ -1,0 +1,241 @@
+{
+  "source": "LangSmith API",
+  "trace_url": "https://smith.langchain.com/o/d6fc221c-1aa6-4e88-8e23-661f2a20f3ee/projects/p/bad7bb0a-2bc7-48da-990a-1934a4b6ecb2/r/854f7e12-5e52-4339-9022-ad6194616616?poll=true",
+  "trace_id": "854f7e12-5e52-4339-9022-ad6194616616",
+  "runs": [
+    {
+      "id": "854f7e12-5e52-4339-9022-ad6194616616",
+      "parent_run_id": null,
+      "name": "travel_langgraph",
+      "run_type": "chain",
+      "start": "2026-12-14T22:36:50.913164+00:00",
+      "end": "2026-12-14T22:37:01.980896+00:00",
+      "total_tokens": 1400
+    },
+    {
+      "id": "01a276b3-9b3b-7441-88e7-89c2ebb17f6f",
+      "parent_run_id": "854f7e12-5e52-4339-9022-ad6194616616",
+      "name": "LangGraph",
+      "run_type": "chain",
+      "start": "2026-12-14T22:36:51.899328+00:00",
+      "end": "2026-12-14T22:37:01.980016+00:00",
+      "total_tokens": 1400
+    },
+    {
+      "id": "01a276b3-9b3d-71f6-ac2f-357a4a452cbb",
+      "parent_run_id": "01a276b3-9b3b-7441-88e7-89c2ebb17f6f",
+      "name": "precheck",
+      "run_type": "chain",
+      "start": "2026-12-14T22:36:51.902013+00:00",
+      "end": "2026-12-14T22:36:53.734071+00:00",
+      "total_tokens": 453
+    },
+    {
+      "id": "01a276b3-9b3f-7198-a4a9-586cc0f2e31a",
+      "parent_run_id": "01a276b3-9b3d-71f6-ac2f-357a4a452cbb",
+      "name": "RunnableSequence",
+      "run_type": "chain",
+      "start": "2026-12-14T22:36:51.903627+00:00",
+      "end": "2026-12-14T22:36:53.733727+00:00",
+      "total_tokens": 453
+    },
+    {
+      "id": "01a276b3-9b40-7286-aedf-9517b30709ad",
+      "parent_run_id": "01a276b3-9b3f-7198-a4a9-586cc0f2e31a",
+      "name": "ChatOpenAI",
+      "run_type": "llm",
+      "start": "2026-12-14T22:36:51.904081+00:00",
+      "end": "2026-12-14T22:36:53.732895+00:00",
+      "total_tokens": 453
+    },
+    {
+      "id": "01a276b3-a265-71e5-afaa-e198f1493b06",
+      "parent_run_id": "01a276b3-9b3f-7198-a4a9-586cc0f2e31a",
+      "name": "RunnableLambda",
+      "run_type": "chain",
+      "start": "2026-12-14T22:36:53.733293+00:00",
+      "end": "2026-12-14T22:36:53.733648+00:00",
+      "total_tokens": 0
+    },
+    {
+      "id": "01a276b3-a266-72b5-9071-12573d39d3a3",
+      "parent_run_id": "01a276b3-9b3b-7441-88e7-89c2ebb17f6f",
+      "name": "supervisor",
+      "run_type": "chain",
+      "start": "2026-12-14T22:36:53.734827+00:00",
+      "end": "2026-12-14T22:36:54.910761+00:00",
+      "total_tokens": 129
+    },
+    {
+      "id": "01a276b3-a267-7108-be76-5641d37cfe02",
+      "parent_run_id": "01a276b3-a266-72b5-9071-12573d39d3a3",
+      "name": "RunnableSequence",
+      "run_type": "chain",
+      "start": "2026-12-14T22:36:53.735550+00:00",
+      "end": "2026-12-14T22:36:54.910489+00:00",
+      "total_tokens": 129
+    },
+    {
+      "id": "01a276b3-a267-7108-be76-56423b1015c5",
+      "parent_run_id": "01a276b3-a267-7108-be76-5641d37cfe02",
+      "name": "ChatOpenAI",
+      "run_type": "llm",
+      "start": "2026-12-14T22:36:53.735886+00:00",
+      "end": "2026-12-14T22:36:54.909693+00:00",
+      "total_tokens": 129
+    },
+    {
+      "id": "01a276b3-a6fe-7653-a4ec-fedfa9be3426",
+      "parent_run_id": "01a276b3-a267-7108-be76-5641d37cfe02",
+      "name": "RunnableLambda",
+      "run_type": "chain",
+      "start": "2026-12-14T22:36:54.910050+00:00",
+      "end": "2026-12-14T22:36:54.910397+00:00",
+      "total_tokens": 0
+    },
+    {
+      "id": "01a276b3-a6ff-711a-a1ad-1761870fe0f0",
+      "parent_run_id": "01a276b3-9b3b-7441-88e7-89c2ebb17f6f",
+      "name": "research",
+      "run_type": "chain",
+      "start": "2026-12-14T22:36:54.911412+00:00",
+      "end": "2026-12-14T22:36:57.675555+00:00",
+      "total_tokens": 316
+    },
+    {
+      "id": "01a276b3-a700-734c-85a5-614ab92b4cfe",
+      "parent_run_id": "01a276b3-a6ff-711a-a1ad-1761870fe0f0",
+      "name": "ChatOpenAI",
+      "run_type": "llm",
+      "start": "2026-12-14T22:36:54.912025+00:00",
+      "end": "2026-12-14T22:36:56.662438+00:00",
+      "total_tokens": 316
+    },
+    {
+      "id": "01a276b3-add9-7cd7-94c1-f1e2d4ec9e48",
+      "parent_run_id": "01a276b3-a6ff-711a-a1ad-1761870fe0f0",
+      "name": "weather_lookup",
+      "run_type": "tool",
+      "start": "2026-12-14T22:36:56.665469+00:00",
+      "end": "2026-12-14T22:36:57.247038+00:00",
+      "total_tokens": 0
+    },
+    {
+      "id": "01a276b3-b01f-71ab-816f-6c17c95ef569",
+      "parent_run_id": "01a276b3-a6ff-711a-a1ad-1761870fe0f0",
+      "name": "attraction_search",
+      "run_type": "tool",
+      "start": "2026-12-14T22:36:57.247895+00:00",
+      "end": "2026-12-14T22:36:57.674837+00:00",
+      "total_tokens": 0
+    },
+    {
+      "id": "01a276b3-b1cc-70e6-9902-6d33e94bdaa2",
+      "parent_run_id": "01a276b3-9b3b-7441-88e7-89c2ebb17f6f",
+      "name": "supervisor",
+      "run_type": "chain",
+      "start": "2026-12-14T22:36:57.676540+00:00",
+      "end": "2026-12-14T22:36:58.886246+00:00",
+      "total_tokens": 129
+    },
+    {
+      "id": "01a276b3-b1cd-70ba-9c46-25d83098972f",
+      "parent_run_id": "01a276b3-b1cc-70e6-9902-6d33e94bdaa2",
+      "name": "RunnableSequence",
+      "run_type": "chain",
+      "start": "2026-12-14T22:36:57.677563+00:00",
+      "end": "2026-12-14T22:36:58.886005+00:00",
+      "total_tokens": 129
+    },
+    {
+      "id": "01a276b3-b1cd-70ba-9c46-25d9cacc2809",
+      "parent_run_id": "01a276b3-b1cd-70ba-9c46-25d83098972f",
+      "name": "ChatOpenAI",
+      "run_type": "llm",
+      "start": "2026-12-14T22:36:57.677938+00:00",
+      "end": "2026-12-14T22:36:58.885169+00:00",
+      "total_tokens": 129
+    },
+    {
+      "id": "01a276b3-b685-73e3-8f3a-39a7149a4f70",
+      "parent_run_id": "01a276b3-b1cd-70ba-9c46-25d83098972f",
+      "name": "RunnableLambda",
+      "run_type": "chain",
+      "start": "2026-12-14T22:36:58.885546+00:00",
+      "end": "2026-12-14T22:36:58.885923+00:00",
+      "total_tokens": 0
+    },
+    {
+      "id": "01a276b3-b686-71a4-80ca-0b88d7c1fa9e",
+      "parent_run_id": "01a276b3-9b3b-7441-88e7-89c2ebb17f6f",
+      "name": "budget",
+      "run_type": "chain",
+      "start": "2026-12-14T22:36:58.886995+00:00",
+      "end": "2026-12-14T22:37:00.739325+00:00",
+      "total_tokens": 244
+    },
+    {
+      "id": "01a276b3-b687-7359-85c7-5fb5dcdb3500",
+      "parent_run_id": "01a276b3-b686-71a4-80ca-0b88d7c1fa9e",
+      "name": "ChatOpenAI",
+      "run_type": "llm",
+      "start": "2026-12-14T22:36:58.887642+00:00",
+      "end": "2026-12-14T22:37:00.284853+00:00",
+      "total_tokens": 244
+    },
+    {
+      "id": "01a276b3-bbfd-70b1-aebd-9b7b3b035311",
+      "parent_run_id": "01a276b3-b686-71a4-80ca-0b88d7c1fa9e",
+      "name": "currency_convert",
+      "run_type": "tool",
+      "start": "2026-12-14T22:37:00.285681+00:00",
+      "end": "2026-12-14T22:37:00.738449+00:00",
+      "total_tokens": 0
+    },
+    {
+      "id": "01a276b3-bdc4-7618-be3f-9a84a6c3aad8",
+      "parent_run_id": "01a276b3-9b3b-7441-88e7-89c2ebb17f6f",
+      "name": "supervisor",
+      "run_type": "chain",
+      "start": "2026-12-14T22:37:00.740720+00:00",
+      "end": "2026-12-14T22:37:01.977693+00:00",
+      "total_tokens": 129
+    },
+    {
+      "id": "01a276b3-bdc6-7399-b39d-dc8b8d3ab4fe",
+      "parent_run_id": "01a276b3-bdc4-7618-be3f-9a84a6c3aad8",
+      "name": "RunnableSequence",
+      "run_type": "chain",
+      "start": "2026-12-14T22:37:00.742177+00:00",
+      "end": "2026-12-14T22:37:01.977421+00:00",
+      "total_tokens": 129
+    },
+    {
+      "id": "01a276b3-bdc6-7399-b39d-dc8caeddc76c",
+      "parent_run_id": "01a276b3-bdc6-7399-b39d-dc8b8d3ab4fe",
+      "name": "ChatOpenAI",
+      "run_type": "llm",
+      "start": "2026-12-14T22:37:00.742695+00:00",
+      "end": "2026-12-14T22:37:01.976691+00:00",
+      "total_tokens": 129
+    },
+    {
+      "id": "01a276b3-c299-7210-9f04-4b7a3f7c72c1",
+      "parent_run_id": "01a276b3-bdc6-7399-b39d-dc8b8d3ab4fe",
+      "name": "RunnableLambda",
+      "run_type": "chain",
+      "start": "2026-12-14T22:37:01.977058+00:00",
+      "end": "2026-12-14T22:37:01.977354+00:00",
+      "total_tokens": 0
+    },
+    {
+      "id": "01a276b3-c29a-77a0-a16d-fafce41de234",
+      "parent_run_id": "01a276b3-9b3b-7441-88e7-89c2ebb17f6f",
+      "name": "finish",
+      "run_type": "chain",
+      "start": "2026-12-14T22:37:01.978438+00:00",
+      "end": "2026-12-14T22:37:01.979271+00:00",
+      "total_tokens": 0
+    }
+  ]
+}

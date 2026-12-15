@@ -1,0 +1,10 @@
+[
+  {
+    "id": "BK-0001",
+    "hotel": "Lisbon Riverside Hotel",
+    "dates": "2027-03-11/2027-03-13",
+    "total_cost": 420.0,
+    "status": "confirmed",
+    "created_at": "2026-12-14T18:01:05Z"
+  }
+]

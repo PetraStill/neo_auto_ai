@@ -1,0 +1,64 @@
+// 1. Client → Server: initialize
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "initialize",
+  "params": {
+    "protocolVersion": "2025-11-25",
+    "capabilities": {},
+    "clientInfo": {
+      "name": "my_agent",
+      "version": "1.0.0"
+    }
+  }
+}
+
+// 2. Server → Client: initialize response
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "protocolVersion": "2025-11-25",
+    "capabilities": {
+      "tools": {"listChanged": true},
+      "resources": {"listChanged": true},
+      "prompts": {"listChanged": true}
+    },
+    "serverInfo": {
+      "name": "demo_server",
+      "version": "1.0.0"
+    }
+  }
+}
+
+// 3. Client → Server: notification (без id і без відповіді)
+{"jsonrpc":"2.0","method":"notifications/initialized"}
+
+// 4. Client → Server: call tool
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "method": "tools/call",
+  "params": {
+    "name": "add",
+    "arguments": {
+      "a": 2,
+      "b": 3
+    }
+  }
+}
+
+// 5. Server → Client: tool result
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "5"
+      }
+    ],
+    "structuredContent": {"result": 5}
+  }
+}

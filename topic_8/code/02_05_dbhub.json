@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "postgres": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@bytebase/dbhub@2.2.0",
+        "--transport",
+        "stdio"
+      ],
+      "env": {
+        "DSN": "postgresql://readonly:REPLACE_LOCALLY@localhost:5432/mydb"
+      }
+    }
+  }
+}

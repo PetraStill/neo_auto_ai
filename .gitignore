@@ -7,6 +7,12 @@ __pycache__/
 *.pyc
 .DS_Store
 
+# DeepEval config & cache
+.deepeval/
+
+# Test output artifacts
+pytest_output.txt
+
 # Task 001 local runtime artifacts
 task_001_travel_planner/*.db
 task_001_travel_planner/chroma_db/

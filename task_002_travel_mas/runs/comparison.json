@@ -1,0 +1,37 @@
+{
+  "query": "Планую подорож у Лісабон з 2027-03-11 до 2027-03-13. Покажи погоду на дату приїзду й історичні пам'ятки. Конвертуй бюджет 600 EUR у UAH. Без бронювання.",
+  "comparable_successful_runs": true,
+  "langgraph": {
+    "exit_code": 0,
+    "loc": 384,
+    "status": "ok",
+    "answer": "Маршрут для Lisbon підготовлено. Погода на 2027-03-11: вітряно. Атракції: Belem Tower, Jeronimos Monastery, Alfama. Бюджет: 27272.73 UAH.",
+    "steps": [
+      "research_done",
+      "budget_done"
+    ],
+    "booking": null,
+    "completed_tools": [
+      "attraction_search",
+      "currency_convert",
+      "weather_lookup"
+    ],
+    "tokens": 1400,
+    "time_sec": 8.996
+  },
+  "crewai": {
+    "exit_code": 0,
+    "loc": 184,
+    "status": "ok",
+    "answer": "Маршрут для Lisbon підготовлено. Погода на 2027-03-11: вітряно. Атракції: Belem Tower, Jeronimos Monastery, Alfama. Бюджет: 27272.73 UAH.",
+    "missing_tools": [],
+    "completed_tools": [
+      "attraction_search",
+      "currency_convert",
+      "weather_lookup"
+    ],
+    "booking": null,
+    "tokens": 2545,
+    "time_sec": 12.401
+  }
+}

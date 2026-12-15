@@ -1,0 +1,27 @@
+{
+  "scenario": "reject",
+  "mode": "local_no_model_real_mcp_controlled_decision",
+  "approved": false,
+  "interrupt_payload": {
+    "request_id": "e60ae2b1-bf89-4bd4-92c3-8e735d7f879d",
+    "action": "booking_confirm",
+    "status": "pending_human_approval",
+    "hotel": "Lisbon Riverside Hotel",
+    "dates": "2027-03-11/2027-03-13",
+    "total_cost": 420.0,
+    "currency": "EUR"
+  },
+  "booking": {
+    "status": "denied"
+  },
+  "stored_record": null,
+  "steps": [
+    "research_done",
+    "budget_done",
+    "booking_rejected"
+  ],
+  "bookings_before": 0,
+  "bookings_at_pause": 0,
+  "bookings_after": 0,
+  "changed_storage": false
+}

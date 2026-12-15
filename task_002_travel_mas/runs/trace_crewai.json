@@ -1,0 +1,142 @@
+{
+  "source": "LangSmith API",
+  "trace_url": "https://smith.langchain.com/o/d6fc221c-1aa6-4e88-8e23-661f2a20f3ee/projects/p/bad7bb0a-2bc7-48da-990a-1934a4b6ecb2/r/2b3b9865-b2a0-47f9-8af4-2da248d3a12e?poll=true",
+  "trace_id": "2b3b9865-b2a0-47f9-8af4-2da248d3a12e",
+  "runs": [
+    {
+      "id": "2b3b9865-b2a0-47f9-8af4-2da248d3a12e",
+      "parent_run_id": null,
+      "name": "travel_crewai",
+      "run_type": "chain",
+      "start": "2026-12-14T22:36:50.851773+00:00",
+      "end": "2026-12-14T22:37:05.631247+00:00",
+      "total_tokens": 2518
+    },
+    {
+      "id": "01a276b3-a03f-7a7e-84e9-0814b2d0099e",
+      "parent_run_id": "2b3b9865-b2a0-47f9-8af4-2da248d3a12e",
+      "name": "Research Agent",
+      "run_type": "chain",
+      "start": "2026-12-14T22:36:53.183742+00:00",
+      "end": "2026-12-14T22:36:56.402943+00:00",
+      "total_tokens": 642
+    },
+    {
+      "id": "01a276b3-a05c-74ab-a693-77c490da23ed",
+      "parent_run_id": "01a276b3-a03f-7a7e-84e9-0814b2d0099e",
+      "name": "ChatOpenAI",
+      "run_type": "llm",
+      "start": "2026-12-14T22:36:53.212903+00:00",
+      "end": "2026-12-14T22:36:54.616373+00:00",
+      "total_tokens": 280
+    },
+    {
+      "id": "01a276b3-a5d9-7002-9c4e-a8aa674a817a",
+      "parent_run_id": "01a276b3-a03f-7a7e-84e9-0814b2d0099e",
+      "name": "weather_lookup",
+      "run_type": "tool",
+      "start": "2026-12-14T22:36:54.617884+00:00",
+      "end": "2026-12-14T22:36:55.113505+00:00",
+      "total_tokens": 0
+    },
+    {
+      "id": "01a276b3-a7cd-7142-b3f5-73531d88fb21",
+      "parent_run_id": "01a276b3-a03f-7a7e-84e9-0814b2d0099e",
+      "name": "ChatOpenAI",
+      "run_type": "llm",
+      "start": "2026-12-14T22:36:55.117357+00:00",
+      "end": "2026-12-14T22:36:56.396982+00:00",
+      "total_tokens": 362
+    },
+    {
+      "id": "01a276b3-acd7-7feb-b0a6-b2577be09882",
+      "parent_run_id": "2b3b9865-b2a0-47f9-8af4-2da248d3a12e",
+      "name": "Research Agent",
+      "run_type": "chain",
+      "start": "2026-12-14T22:36:56.407041+00:00",
+      "end": "2026-12-14T22:36:59.560258+00:00",
+      "total_tokens": 694
+    },
+    {
+      "id": "01a276b3-acda-7ad3-b372-9f28f896acbe",
+      "parent_run_id": "01a276b3-acd7-7feb-b0a6-b2577be09882",
+      "name": "ChatOpenAI",
+      "run_type": "llm",
+      "start": "2026-12-14T22:36:56.410446+00:00",
+      "end": "2026-12-14T22:36:57.683148+00:00",
+      "total_tokens": 309
+    },
+    {
+      "id": "01a276b3-b1d4-7e73-905a-c13a591abfb8",
+      "parent_run_id": "01a276b3-acd7-7feb-b0a6-b2577be09882",
+      "name": "attraction_search",
+      "run_type": "tool",
+      "start": "2026-12-14T22:36:57.684465+00:00",
+      "end": "2026-12-14T22:36:58.403573+00:00",
+      "total_tokens": 0
+    },
+    {
+      "id": "01a276b3-b4a6-7946-8013-b539324adb6c",
+      "parent_run_id": "01a276b3-acd7-7feb-b0a6-b2577be09882",
+      "name": "ChatOpenAI",
+      "run_type": "llm",
+      "start": "2026-12-14T22:36:58.406235+00:00",
+      "end": "2026-12-14T22:36:59.555884+00:00",
+      "total_tokens": 385
+    },
+    {
+      "id": "01a276b3-b92a-7764-b573-02b81f930b38",
+      "parent_run_id": "2b3b9865-b2a0-47f9-8af4-2da248d3a12e",
+      "name": "Budget Agent",
+      "run_type": "chain",
+      "start": "2026-12-14T22:36:59.562944+00:00",
+      "end": "2026-12-14T22:37:02.576311+00:00",
+      "total_tokens": 792
+    },
+    {
+      "id": "01a276b3-b92e-76ff-ad22-c5bb02676df9",
+      "parent_run_id": "01a276b3-b92a-7764-b573-02b81f930b38",
+      "name": "ChatOpenAI",
+      "run_type": "llm",
+      "start": "2026-12-14T22:36:59.566348+00:00",
+      "end": "2026-12-14T22:37:00.809044+00:00",
+      "total_tokens": 356
+    },
+    {
+      "id": "01a276b3-be0a-7d04-8677-0958f5e70ec1",
+      "parent_run_id": "01a276b3-b92a-7764-b573-02b81f930b38",
+      "name": "currency_convert",
+      "run_type": "tool",
+      "start": "2026-12-14T22:37:00.810223+00:00",
+      "end": "2026-12-14T22:37:01.317596+00:00",
+      "total_tokens": 0
+    },
+    {
+      "id": "01a276b3-c008-71ee-b417-121a6915f39e",
+      "parent_run_id": "01a276b3-b92a-7764-b573-02b81f930b38",
+      "name": "ChatOpenAI",
+      "run_type": "llm",
+      "start": "2026-12-14T22:37:01.320887+00:00",
+      "end": "2026-12-14T22:37:02.573160+00:00",
+      "total_tokens": 436
+    },
+    {
+      "id": "01a276b3-c4f3-71ce-beb2-6daad60c4c8a",
+      "parent_run_id": "2b3b9865-b2a0-47f9-8af4-2da248d3a12e",
+      "name": "Travel Supervisor",
+      "run_type": "chain",
+      "start": "2026-12-14T22:37:02.579747+00:00",
+      "end": "2026-12-14T22:37:05.628942+00:00",
+      "total_tokens": 390
+    },
+    {
+      "id": "01a276b3-c4f6-7b44-9b2f-56deaa869096",
+      "parent_run_id": "01a276b3-c4f3-71ce-beb2-6daad60c4c8a",
+      "name": "ChatOpenAI",
+      "run_type": "llm",
+      "start": "2026-12-14T22:37:02.582461+00:00",
+      "end": "2026-12-14T22:37:05.624971+00:00",
+      "total_tokens": 390
+    }
+  ]
+}

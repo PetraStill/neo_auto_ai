@@ -1,0 +1,50 @@
+{
+    "name": "Data Analysis Agent",
+    "description": "Агент для аналізу даних та генерації звітів",
+    "supportedInterfaces": [
+        {
+            "url": "https://analytics.example.com/a2a",
+            "protocolBinding": "HTTP+JSON",
+            "protocolVersion": "1.0"
+        }
+    ],
+    "version": "1.0.0",
+    "capabilities": {
+        "streaming": true,
+        "pushNotifications": false
+    },
+    "defaultInputModes": ["text/plain"],
+    "defaultOutputModes": ["text/plain"],
+    "skills": [
+        {
+            "id": "analyze_data",
+            "name": "Data Analysis",
+            "description": "Аналіз структурованих даних з генерацією звіту",
+            "tags": ["analytics", "reports"],
+            "inputModes": ["text/plain", "text/csv"],
+            "outputModes": ["text/plain", "application/pdf"]
+        },
+        {
+            "id": "generate_chart",
+            "name": "Chart Generation",
+            "description": "Генерація графіків та діаграм",
+            "tags": ["charts"],
+            "inputModes": ["text/plain"],
+            "outputModes": ["image/png"]
+        }
+    ],
+    "securitySchemes": {
+        "bearer": {
+            "httpAuthSecurityScheme": {
+                "scheme": "bearer"
+            }
+        }
+    },
+    "securityRequirements": [
+        {
+            "schemes": {
+                "bearer": {"list": []}
+            }
+        }
+    ]
+}
