@@ -1,0 +1,20 @@
+{
+  "thread_id": "hitl-edit-de6ebb",
+  "scenario": "edit",
+  "interrupt_payload": {
+    "message": "Підтвердити ризикову дію",
+    "tool": "book_hotel",
+    "args": {
+      "hotel": "Lisbon Riverside Hotel",
+      "dates": "2027-03-11/2027-03-13",
+      "total_cost": 420.0,
+      "currency": "EUR"
+    },
+    "agent_name": "booking"
+  },
+  "answer": "Бронювання підтверджено: BK-0001 (Lisbon Riverside Hotel, 2027-03-11/2027-03-13, 390.0 EUR)",
+  "completed": true,
+  "bookings_before": 0,
+  "bookings_after": 1,
+  "changed_storage": true
+}

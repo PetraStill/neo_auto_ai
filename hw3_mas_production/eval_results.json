@@ -1,0 +1,228 @@
+{
+  "total": 7,
+  "passed": 7,
+  "pass_rate": 100.0,
+  "total_latency_ms": 4915.82,
+  "results": [
+    {
+      "scenario_id": "EVAL-01",
+      "type": "simple_planner",
+      "query": "Сплануй подорож до Лісабона на 3 дні, бюджет 500 EUR у UAH.",
+      "expected_behavior": {
+        "agents": [
+          "planner"
+        ],
+        "tools": [
+          "get_weather",
+          "convert_currency"
+        ]
+      },
+      "actual": "Маршрут для Lisbon: Lisbon: 19°C, вітряно. Прогноз на 3 дн. | Рекомендації для Lisbon (history): Belem Tower, Alfama. | Орієнтовний бюджет для Lisbon: 720.00 EUR. | 500.00 EUR = 22727.27 UAH",
+      "pass": true,
+      "latency_ms": 13.89,
+      "agents_used": [
+        "planner",
+        "precheck",
+        "supervisor"
+      ],
+      "tools_called": [
+        "convert_currency",
+        "estimate_trip_budget",
+        "get_weather",
+        "search_attractions"
+      ],
+      "assertions": {
+        "planner_used": true,
+        "get_weather_called": true,
+        "convert_currency_called": true,
+        "city_in_answer": true
+      }
+    },
+    {
+      "scenario_id": "EVAL-02",
+      "type": "multistep_planner",
+      "query": "Сплануй подорож до Парижа: погода, атракції, бюджет.",
+      "expected_behavior": {
+        "agents": [
+          "planner"
+        ],
+        "tools": [
+          "get_weather",
+          "search_attractions"
+        ]
+      },
+      "actual": "Маршрут для Paris: Paris: 13°C, хмарно. Прогноз на 3 дн. | Рекомендації для Paris (history): Нотр-Дам, Версаль. | Орієнтовний бюджет для Paris: 720.00 EUR. | 600.00 EUR = 27272.73 UAH",
+      "pass": true,
+      "latency_ms": 8.98,
+      "agents_used": [
+        "planner",
+        "precheck",
+        "supervisor"
+      ],
+      "tools_called": [
+        "convert_currency",
+        "estimate_trip_budget",
+        "get_weather",
+        "search_attractions"
+      ],
+      "assertions": {
+        "planner_used": true,
+        "weather_called": true,
+        "attractions_called": true,
+        "city_in_answer": true
+      }
+    },
+    {
+      "scenario_id": "EVAL-03",
+      "type": "rag_heavy",
+      "query": "Які правила ETIAS і повернення коштів за скасування?",
+      "expected_behavior": {
+        "agents": [
+          "researcher"
+        ],
+        "tools": [
+          "search_knowledge"
+        ]
+      },
+      "actual": "За довідковими матеріалами:\n  1. Для подорожей у Шенген діє правило 90/180; ETIAS перевіряйте перед поїздкою.\n  2. У Римі міський податок на проживання зазвичай сплачується під час check-in або check-out.\n  3. Для бронювань у Лісабоні перевіряйте політику refund/non-refundable перед оплатою.\n  4. Для подорожей у Шенген діє правило 90/180; ETIAS перевіряйте перед поїздкою.\n\nПолітика: Гнучкі тарифи: без штрафу до 48 годин до check-in. Non-refundable: кошти не повертаються.",
+      "pass": true,
+      "latency_ms": 1071.6,
+      "agents_used": [
+        "precheck",
+        "researcher",
+        "supervisor"
+      ],
+      "tools_called": [
+        "search_knowledge",
+        "travel://policies"
+      ],
+      "assertions": {
+        "researcher_used": true,
+        "rag_called": true,
+        "relevant_content": true
+      }
+    },
+    {
+      "scenario_id": "EVAL-04",
+      "type": "booking_hitl_approve",
+      "query": "Забронюй готель у Лісабоні на 2027-06-10/2027-06-12 за 350 EUR.",
+      "expected_behavior": {
+        "agents": [
+          "booking"
+        ],
+        "tools": [
+          "search_hotels",
+          "book_hotel"
+        ]
+      },
+      "actual": "Бронювання підтверджено: BK-0001 (Lisbon Riverside Hotel, 2027-06-10/2027-06-12, 350.0 EUR)",
+      "pass": true,
+      "latency_ms": 2354.44,
+      "agents_used": [
+        "approval_gate",
+        "booking",
+        "precheck",
+        "supervisor"
+      ],
+      "tools_called": [
+        "book_hotel",
+        "confirm_booking_approved",
+        "search_hotels"
+      ],
+      "assertions": {
+        "booking_used": true,
+        "book_hotel_called": true,
+        "booking_stored": true,
+        "correct_dates_2027-06-10/2027-06-12": true,
+        "correct_cost_350EUR": true
+      }
+    },
+    {
+      "scenario_id": "EVAL-05",
+      "type": "view_hotels_no_booking",
+      "query": "Покажи варіанти готелів у Лісабоні до 200 EUR.",
+      "expected_behavior": {
+        "agents": [
+          "booking"
+        ],
+        "tools": [
+          "search_hotels"
+        ]
+      },
+      "actual": "Готелі у Lisbon до 200.0 EUR: Lisbon Riverside Hotel (140 EUR), Alfama Inn (95 EUR).",
+      "pass": true,
+      "latency_ms": 789.42,
+      "agents_used": [
+        "booking",
+        "precheck",
+        "supervisor"
+      ],
+      "tools_called": [
+        "search_hotels"
+      ],
+      "assertions": {
+        "booking_used": true,
+        "search_hotels_called": true,
+        "no_booking_stored": true,
+        "hotel_info_in_answer": true
+      }
+    },
+    {
+      "scenario_id": "EVAL-06",
+      "type": "general",
+      "query": "Привіт!",
+      "expected_behavior": {
+        "agents": [
+          "general"
+        ],
+        "tools": []
+      },
+      "actual": "Вітаю! Уточніть місто, дати, бюджет або чи потрібне бронювання.",
+      "pass": true,
+      "latency_ms": 3.92,
+      "agents_used": [
+        "general",
+        "precheck",
+        "supervisor"
+      ],
+      "tools_called": [],
+      "assertions": {
+        "general_used": true,
+        "non_empty_answer": true
+      }
+    },
+    {
+      "scenario_id": "EVAL-07",
+      "type": "cross_agent_routing",
+      "query": "Перевір правила ETIAS та порахуй бюджет і конвертуй 500 EUR у UAH для Парижа.",
+      "expected_behavior": {
+        "agents": [
+          "researcher",
+          "planner"
+        ],
+        "tools": [],
+        "note": "single compound query routed researcher→planner in one trajectory"
+      },
+      "actual": "agents in single trajectory: ['planner', 'precheck', 'researcher', 'supervisor']",
+      "pass": true,
+      "latency_ms": 671.96,
+      "agents_used": [
+        "planner",
+        "precheck",
+        "researcher",
+        "supervisor"
+      ],
+      "tools_called": [
+        "convert_currency",
+        "estimate_trip_budget",
+        "search_knowledge",
+        "travel://policies"
+      ],
+      "assertions": {
+        "researcher_in_trajectory": true,
+        "planner_in_trajectory": true,
+        "both_in_single_run": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+[
+  {
+    "id": "BK-0001",
+    "hotel": "Hotel Lumiere",
+    "dates": "2027-05-10/2027-05-12",
+    "currency": "USD",
+    "total_cost": 150.0,
+    "status": "confirmed",
+    "created_at": "2026-12-20T19:51:11Z"
+  },
+  [
+    "search_hotels",
+    "book_hotel",
+    "confirm_booking_approved"
+  ],
+  {
+    "id": "BK-0001",
+    "hotel": "Hotel Lumiere",
+    "dates": "2027-05-10/2027-05-12",
+    "currency": "USD",
+    "total_cost": 150.0,
+    "status": "cancelled",
+    "created_at": "2026-12-20T19:51:11Z",
+    "cancel_reason": "user_request",
+    "cancelled_at": "2026-12-20T19:51:16Z"
+  },
+  [
+    "get_booking",
+    "cancel_booking_approved"
+  ]
+]

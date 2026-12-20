@@ -1,0 +1,13 @@
+.env
+__pycache__/
+.pytest_cache/
+*.pyc
+agent_state.db
+bookings.json
+chroma_db/
+/runs/*
+!/runs/.gitkeep
+trajectory.json
+
+agent_state.db-*
+bookings.json.lock

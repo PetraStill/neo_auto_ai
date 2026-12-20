@@ -1,0 +1,220 @@
+{
+  "id": "15b938f0-6ecf-4561-97b7-8635c099ce20",
+  "run_id": "15b938f0-6ecf-4561-97b7-8635c099ce20",
+  "name": "HW3-travel-20261220T181838Z-15b938f06e",
+  "project": "hw3-travel-final-verification",
+  "project_id": "a4933a2c-062b-48ab-9504-a8abe7263970",
+  "url": "https://smith.langchain.com/o/d6fc221c-1aa6-4e88-8e23-661f2a20f3ee/projects/p/a4933a2c-062b-48ab-9504-a8abe7263970/r/15b938f0-6ecf-4561-97b7-8635c099ce20?poll=true",
+  "metadata": {
+    "homework": 3,
+    "sha256": {
+      "__init__.py": "7e470f43be406a09ddfd8b63ca5a9f5784e3eff17ee49ae974c7a8a70105c56e",
+      "booking_store.py": "f63503a9d85c4f3faf6c0bfb6bb827999d18ccfab1e3b849075951d7c858c308",
+      "compare.py": "b1c6bb14226d0ae9a0f55874b9e8ee8467b69cdd02645f321169eab8e0d5abdb",
+      "config.py": "b399c51ba386acf4e60faa31b6926904db21a5d505a84b1e632a05d222f12d94",
+      "evals.py": "b3b3faba2c8b07e1502beeec2bb706977d0f28af29ad62b8fd84027cc8ddb595",
+      "guardrails.py": "2acc4b59e0f44523e818fc8127b5c3e9e97790cc790f1a72a3a9564128a615a5",
+      "hitl.py": "8fe6976a649c90e856abf1308865d145b5ec0b38b2e180f0ab3f3a623854e08d",
+      "live_check.py": "1e8fe38a3dcad1cf29d0a5cc140227e15476da9fe8c5acc11504b1971a7134fd",
+      "mas_crewai.py": "55eaedfe8118864f33a0e300ea3cd2674d898e3597b89a1fc754b12bb861db54",
+      "mas_langgraph.py": "c1b3a4c610101939085bc74004277282517e60b4a378590088ac0e6db6e34cf6",
+      "mcp_server.py": "666c1b082321100eb4159a9f24a2a558712a2c6de8af22dfeddf64bc00588030",
+      "mcp_tools.py": "023f455215358354c7b084b92c7ad0b2847f780cab6c1128b8b1801639f66091",
+      "observability.py": "c20189d2b9ad08ad8ce3ab1fd66ae8f37d492428f86f930b73787829095db8d7",
+      "red_team.py": "41762791dfb376d647adad446103e86b0bda4820a3c8017535c0762b300f3f30",
+      "test_mcp_server.py": "4285f89ac347c84140a368874e7678a19eb140b1cadaeb65284d4f6a88f8ba07",
+      "tests/__init__.py": "4cf2cdda63124c2d1ee8d501b317010ce6726c02986480b5da74910f679983ab",
+      "tests/test_flow.py": "8ea770f2f2cd64955f308003f036be95961135cad7083e35e8c0d2b9f5a65dfb",
+      "tests/test_mcp_server.py": "028c6670c293629e8f177dd898930c3eabeed83c010aa06c31434d2137329e14",
+      "tools_legacy.py": "60fec3146b7a4b0a8753d79ef9669cd5fa5e62eb286a8fe9ebba7289e5cce6bd",
+      "trace_view.py": "43e5462851ae5bd06b32acce0cccab0e2102bd108a5df8f2da6f66df410f16cd",
+      "trajectory_logger.py": "724fafd3ad640a03c97da1d0eef262999fd78c15959c1e3cf6d0ec04775343e0",
+      "verify.sh": "2db27eae6bc62b6dacbca7c2ebbc18cd5f668e827bf0ee57741e2764b90c3a50",
+      "verify_trace.py": "aba4fae1188e389d49806b4a84f21adaadf6f62d5dafed882781701c1c47447e"
+    },
+    "model": "gpt-5.2",
+    "python": "3.13.7"
+  },
+  "status": "success",
+  "start": "2026-12-20T18:18:39.083789+00:00",
+  "end": "2026-12-20T18:18:48.007242+00:00",
+  "seconds": 8.923453,
+  "tokens": 1832,
+  "prompt_tokens": 1558,
+  "completion_tokens": 274,
+  "query": "Перевір правила ETIAS та порахуй бюджет і конвертуй 500 EUR у UAH для Парижа.",
+  "answer": "Перевірено правила: діє правило Шенгену 90/180; щодо ETIAS — потрібно перевіряти актуальний статус/необхідність перед поїздкою. Бюджет для Парижа підсумовано: 720.00 EUR. Конвертацію виконано: 500.00 EUR = 22727.27 UAH.",
+  "trajectory": [
+    {
+      "agent_name": "precheck",
+      "duration_ms": 0,
+      "elapsed_ms": 80,
+      "input": "Перевір правила ETIAS та порахуй бюджет і конвертуй 500 EUR у UAH для Парижа.",
+      "node_name": "precheck",
+      "output": "ok",
+      "step_number": 1,
+      "timestamp": "2026-12-20T18:18:39.156148+00:00",
+      "tool_calls": []
+    },
+    {
+      "agent_name": "supervisor",
+      "duration_ms": 0,
+      "elapsed_ms": 3419,
+      "input": "Перевір правила ETIAS та порахуй бюджет і конвертуй 500 EUR у UAH для Парижа.",
+      "node_name": "route",
+      "output": "researcher: Запит містить перевірку правил ETIAS (регуляторика) та конвертацію/бюджет — ключовий компонент тут правила в’їзду, тож маршрутизую до researcher; він також зможе дати базові бюджетні орієнтири й конвертацію. → pending=['planner']",
+      "step_number": 2,
+      "timestamp": "2026-12-20T18:18:42.495230+00:00",
+      "tool_calls": []
+    },
+    {
+      "agent_name": "researcher",
+      "duration_ms": 0,
+      "elapsed_ms": 6647,
+      "input": "topics=['ETIAS visa Schengen travel requirements entry']",
+      "node_name": "rag",
+      "output": "## Правила в’їзду до Шенгену\n- Діє правило **90/180**: перебування в країнах Шенгену дозволене **до 90 днів у будь-які 180 днів**.\n\n## ETIAS\n- **Перевіряйте вимоги ETIAS перед поїздкою** (актуальний статус/необхідність оформлення).",
+      "step_number": 3,
+      "timestamp": "2026-12-20T18:18:45.723243+00:00",
+      "tool_calls": [
+        {
+          "args": {
+            "k": 2,
+            "query": "ETIAS visa Schengen travel requirements entry"
+          },
+          "local_result": "[visa_etias] city=europe, topic=visa\nДля подорожей у Шенген діє правило 90/180; ETIAS перевіряйте перед поїздкою.\n\n---\n\n[rome_tax] city=rome, topic=tax\nУ Римі міський податок на проживання зазвичай сплачується під час check-in або check-out.",
+          "name": "search_knowledge"
+        },
+        {
+          "args": {},
+          "name": "travel://policies",
+          "result": "{\"cancellation\": \"Гнучкі тарифи: без штрафу до 48 годин до check-in. Non-refundable: кошти не повертаються.\", \"visa\": \"Для Шенгену орієнтуйтесь на правило 90/180 та перевіряйте вимоги ETIAS перед поїздкою.\", \"support_sla\": \"Підтримка відповідає в межах 2-6 годин залежно від навантаження.\"}"
+        }
+      ]
+    },
+    {
+      "agent_name": "planner",
+      "duration_ms": 0,
+      "elapsed_ms": 6650,
+      "input": "Перевір правила ETIAS та порахуй бюджет і конвертуй 500 EUR у UAH для Парижа.",
+      "node_name": "plan_generate",
+      "output": "Сформовано план (2 кроків): ['Розрахувати бюджет для paris.', 'Конвертувати 500.0 EUR у UAH.']",
+      "step_number": 4,
+      "timestamp": "2026-12-20T18:18:45.725548+00:00",
+      "tool_calls": []
+    },
+    {
+      "agent_name": "planner",
+      "duration_ms": 0,
+      "elapsed_ms": 6653,
+      "input": "Розрахувати бюджет для paris.",
+      "node_name": "step_1",
+      "output": "Орієнтовний бюджет для Paris: 720.00 EUR.",
+      "step_number": 5,
+      "timestamp": "2026-12-20T18:18:45.728505+00:00",
+      "tool_calls": [
+        {
+          "args": {
+            "city": "paris",
+            "comfort": "standard",
+            "days": 3,
+            "travelers": 2
+          },
+          "local_result": "Орієнтовний бюджет для Paris: 720.00 EUR.",
+          "name": "estimate_trip_budget"
+        }
+      ]
+    },
+    {
+      "agent_name": "planner",
+      "duration_ms": 0,
+      "elapsed_ms": 6655,
+      "input": "Конвертувати 500.0 EUR у UAH.",
+      "node_name": "step_2",
+      "output": "500.00 EUR = 22727.27 UAH",
+      "step_number": 6,
+      "timestamp": "2026-12-20T18:18:45.730673+00:00",
+      "tool_calls": [
+        {
+          "args": {
+            "amount": 500.0,
+            "from_currency": "EUR",
+            "to_currency": "UAH"
+          },
+          "local_result": "500.00 EUR = 22727.27 UAH",
+          "name": "convert_currency"
+        }
+      ]
+    },
+    {
+      "agent_name": "planner",
+      "duration_ms": 0,
+      "elapsed_ms": 8923,
+      "input": "finish",
+      "node_name": "replanner",
+      "output": "Перевірено правила: діє правило Шенгену 90/180; щодо ETIAS — потрібно перевіряти актуальний статус/необхідність перед поїздкою. Бюджет для Парижа підсумовано: 720.00 EUR. Конвертацію виконано: 500.00 EUR = 22727.27 UAH.",
+      "step_number": 7,
+      "timestamp": "2026-12-20T18:18:47.999416+00:00",
+      "tool_calls": []
+    }
+  ],
+  "handoff": [
+    "## Правила в’їзду до Шенгену\n- Діє правило **90/180**: перебування в країнах Шенгену дозволене **до 90 днів у будь-які 180 днів**.\n\n## ETIAS\n- **Перевіряйте вимоги ETIAS перед поїздкою** (актуальний статус/необхідність оформлення)."
+  ],
+  "nodes": [
+    {
+      "name": "precheck",
+      "id": "01a294ad-5cb3-7749-8d81-2ba14bc47ef8",
+      "seconds": 0.000806,
+      "tokens": 0
+    },
+    {
+      "name": "supervisor",
+      "id": "01a294ad-5cb5-7685-9da4-ad7e54ba8dce",
+      "seconds": 3.338626,
+      "tokens": 515
+    },
+    {
+      "name": "researcher",
+      "id": "01a294ad-69c0-71e2-a572-c16c0db7a5ba",
+      "seconds": 3.227557,
+      "tokens": 342
+    },
+    {
+      "name": "planner",
+      "id": "01a294ad-765c-73c7-b16d-895994037cef",
+      "seconds": 0.001619,
+      "tokens": 0
+    },
+    {
+      "name": "planner",
+      "id": "01a294ad-765e-7614-ba6e-a2e765ee77c2",
+      "seconds": 0.002374,
+      "tokens": 0
+    },
+    {
+      "name": "planner",
+      "id": "01a294ad-7661-75e9-89ba-0342238fdef4",
+      "seconds": 0.001068,
+      "tokens": 0
+    },
+    {
+      "name": "planner",
+      "id": "01a294ad-7663-71f5-b174-47e9cf80045d",
+      "seconds": 2.268682,
+      "tokens": 975
+    },
+    {
+      "name": "finish",
+      "id": "01a294ad-7f41-76c0-afdd-cf17ea8fef6f",
+      "seconds": 0.003087,
+      "tokens": 0
+    }
+  ],
+  "redaction": {
+    "removed": [
+      "metadata.project_path"
+    ],
+    "original_metadata_sha256": "78135efcdef56bcbd60fa992d488ad337caa0408eaa8a532e1bd7e71e47a16c6"
+  }
+}

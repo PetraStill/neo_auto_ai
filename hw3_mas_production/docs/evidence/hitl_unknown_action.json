@@ -1,0 +1,20 @@
+{
+  "thread_id": "hitl-unknown_action-b6c365",
+  "scenario": "unknown_action",
+  "interrupt_payload": {
+    "message": "Підтвердити ризикову дію",
+    "tool": "book_hotel",
+    "args": {
+      "hotel": "Lisbon Riverside Hotel",
+      "dates": "2027-03-11/2027-03-13",
+      "total_cost": 420.0,
+      "currency": "EUR"
+    },
+    "agent_name": "booking"
+  },
+  "answer": "Дія book_hotel відхилена (невідома відповідь: 'typo_or_unknown_value'). Допустимі: approve, edit, reject.",
+  "completed": true,
+  "bookings_before": 0,
+  "bookings_after": 0,
+  "changed_storage": false
+}

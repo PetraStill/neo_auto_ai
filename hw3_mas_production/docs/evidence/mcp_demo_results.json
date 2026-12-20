@@ -1,0 +1,29 @@
+{
+  "loaded_mcp_tools": [
+    "search_hotels",
+    "get_booking",
+    "list_bookings",
+    "book_hotel",
+    "cancel_booking",
+    "confirm_booking_approved",
+    "cancel_booking_approved"
+  ],
+  "runs": [
+    {
+      "query": "Забронюй готель у Парижі на 2027-03-11/2027-03-13 за 420 EUR.",
+      "answer": "Бронювання підтверджено: BK-0002 (Hotel Lumiere, 2027-03-11/2027-03-13, 420.0 EUR)",
+      "mcp_calls": [
+        "search_hotels",
+        "book_hotel",
+        "confirm_booking_approved"
+      ]
+    },
+    {
+      "query": "Покажи варіанти готелів у Лісабоні до 200 EUR.",
+      "answer": "Готелі у Lisbon до 200.0 EUR: Lisbon Riverside Hotel (140 EUR), Alfama Inn (95 EUR).",
+      "mcp_calls": [
+        "search_hotels"
+      ]
+    }
+  ]
+}

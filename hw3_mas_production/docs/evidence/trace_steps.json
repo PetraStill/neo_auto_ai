@@ -1,0 +1,118 @@
+{
+  "total_steps": 7,
+  "total_time_ms": 8843.27,
+  "trajectory": [
+    {
+      "step_number": 1,
+      "agent_name": "precheck",
+      "node_name": "precheck",
+      "input": "Перевір правила ETIAS та порахуй бюджет і конвертуй 500 EUR у UAH для Парижа.",
+      "output": "ok",
+      "tool_calls": [],
+      "timestamp": "2026-12-20T18:18:39.156148+00:00",
+      "duration_ms": 0,
+      "elapsed_ms": 80
+    },
+    {
+      "step_number": 2,
+      "agent_name": "supervisor",
+      "node_name": "route",
+      "input": "Перевір правила ETIAS та порахуй бюджет і конвертуй 500 EUR у UAH для Парижа.",
+      "output": "researcher: Запит містить перевірку правил ETIAS (регуляторика) та конвертацію/бюджет — ключовий компонент тут правила в’їзду, тож маршрутизую до researcher; він також зможе дати базові бюджетні орієнтири й конвертацію. → pending=['planner']",
+      "tool_calls": [],
+      "timestamp": "2026-12-20T18:18:42.495230+00:00",
+      "duration_ms": 0,
+      "elapsed_ms": 3419
+    },
+    {
+      "step_number": 3,
+      "agent_name": "researcher",
+      "node_name": "rag",
+      "input": "topics=['ETIAS visa Schengen travel requirements entry']",
+      "output": "## Правила в’їзду до Шенгену\n- Діє правило **90/180**: перебування в країнах Шенгену дозволене **до 90 днів у будь-які 180 днів**.\n\n## ETIAS\n- **Перевіряйте вимоги ETIAS перед поїздкою** (актуальний статус/необхідність оформлення).",
+      "tool_calls": [
+        {
+          "name": "search_knowledge",
+          "args": {
+            "query": "ETIAS visa Schengen travel requirements entry",
+            "k": 2
+          },
+          "local_result": "[visa_etias] city=europe, topic=visa\nДля подорожей у Шенген діє правило 90/180; ETIAS перевіряйте перед поїздкою.\n\n---\n\n[rome_tax] city=rome, topic=tax\nУ Римі міський податок на проживання зазвичай сплачується під час check-in або check-out."
+        },
+        {
+          "name": "travel://policies",
+          "args": {},
+          "result": "{\"cancellation\": \"Гнучкі тарифи: без штрафу до 48 годин до check-in. Non-refundable: кошти не повертаються.\", \"visa\": \"Для Шенгену орієнтуйтесь на правило 90/180 та перевіряйте вимоги ETIAS перед поїздкою.\", \"support_sla\": \"Підтримка відповідає в межах 2-6 годин залежно від навантаження.\"}"
+        }
+      ],
+      "timestamp": "2026-12-20T18:18:45.723243+00:00",
+      "duration_ms": 0,
+      "elapsed_ms": 6647
+    },
+    {
+      "step_number": 4,
+      "agent_name": "planner",
+      "node_name": "plan_generate",
+      "input": "Перевір правила ETIAS та порахуй бюджет і конвертуй 500 EUR у UAH для Парижа.",
+      "output": "Сформовано план (2 кроків): ['Розрахувати бюджет для paris.', 'Конвертувати 500.0 EUR у UAH.']",
+      "tool_calls": [],
+      "timestamp": "2026-12-20T18:18:45.725548+00:00",
+      "duration_ms": 0,
+      "elapsed_ms": 6650
+    },
+    {
+      "step_number": 5,
+      "agent_name": "planner",
+      "node_name": "step_1",
+      "input": "Розрахувати бюджет для paris.",
+      "output": "Орієнтовний бюджет для Paris: 720.00 EUR.",
+      "tool_calls": [
+        {
+          "name": "estimate_trip_budget",
+          "args": {
+            "city": "paris",
+            "days": 3,
+            "travelers": 2,
+            "comfort": "standard"
+          },
+          "local_result": "Орієнтовний бюджет для Paris: 720.00 EUR."
+        }
+      ],
+      "timestamp": "2026-12-20T18:18:45.728505+00:00",
+      "duration_ms": 0,
+      "elapsed_ms": 6653
+    },
+    {
+      "step_number": 6,
+      "agent_name": "planner",
+      "node_name": "step_2",
+      "input": "Конвертувати 500.0 EUR у UAH.",
+      "output": "500.00 EUR = 22727.27 UAH",
+      "tool_calls": [
+        {
+          "name": "convert_currency",
+          "args": {
+            "amount": 500.0,
+            "from_currency": "EUR",
+            "to_currency": "UAH"
+          },
+          "local_result": "500.00 EUR = 22727.27 UAH"
+        }
+      ],
+      "timestamp": "2026-12-20T18:18:45.730673+00:00",
+      "duration_ms": 0,
+      "elapsed_ms": 6655
+    },
+    {
+      "step_number": 7,
+      "agent_name": "planner",
+      "node_name": "replanner",
+      "input": "finish",
+      "output": "Перевірено правила: діє правило Шенгену 90/180; щодо ETIAS — потрібно перевіряти актуальний статус/необхідність перед поїздкою. Бюджет для Парижа підсумовано: 720.00 EUR. Конвертацію виконано: 500.00 EUR = 22727.27 UAH.",
+      "tool_calls": [],
+      "timestamp": "2026-12-20T18:18:47.999416+00:00",
+      "duration_ms": 0,
+      "elapsed_ms": 8923
+    }
+  ]
+}

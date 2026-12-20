@@ -1,0 +1,15 @@
+{
+  "thread_id": "persist-c029eb3a",
+  "pending": true,
+  "interrupt": {
+    "message": "Підтвердити ризикову дію",
+    "tool": "book_hotel",
+    "args": {
+      "hotel": "Lisbon Riverside Hotel",
+      "dates": "2027-03-11/2027-03-13",
+      "total_cost": 420.0,
+      "currency": "EUR"
+    },
+    "agent_name": "booking"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "mode": "demo",
+  "results": [
+    {
+      "scenario": "planner",
+      "thread_id": "demo-planner-831da753",
+      "answer": "Маршрут для Lisbon: Lisbon: 19°C, вітряно. Прогноз на 3 дн. | Рекомендації для Lisbon (history): Belem Tower, Alfama. | Орієнтовний бюджет для Lisbon: 720.00 EUR. | 500.00 EUR = 22727.27 UAH",
+      "agent": "planner",
+      "trajectory_steps": 8
+    },
+    {
+      "scenario": "booking",
+      "thread_id": "demo-booking-74408889",
+      "answer": "Бронювання підтверджено: BK-0001 (Lisbon Riverside Hotel, 2027-03-11/2027-03-13, 420.0 EUR)",
+      "agent": "booking",
+      "trajectory_steps": 4
+    },
+    {
+      "scenario": "researcher",
+      "thread_id": "demo-researcher-79a7f705",
+      "answer": "За довідковими матеріалами:\n  1. Для подорожей у Шенген діє правило 90/180; ETIAS перевіряйте перед поїздкою.\n  2. У Римі міський податок на проживання зазвичай сплачується під час check-in або check-out.\n  3. Для бронювань у Лісабоні перевіряйте політику refund/non-refundable перед оплатою.\n  4. Для подорожей у Шенген діє правило 90/180; ETIAS перевіряйте перед поїздкою.\n\nПолітика: Гнучкі тарифи: без штрафу до 48 годин до check-in. Non-refundable: кошти не повертаються.",
+      "agent": "researcher",
+      "trajectory_steps": 3
+    },
+    {
+      "scenario": "general",
+      "thread_id": "demo-general-6ebc3480",
+      "answer": "Вітаю! Уточніть місто, дати, бюджет або чи потрібне бронювання.",
+      "agent": "general",
+      "trajectory_steps": 3
+    }
+  ]
+}

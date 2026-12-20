@@ -1,0 +1,20 @@
+{
+  "thread_id": "hitl-reject-a2e15b",
+  "scenario": "reject",
+  "interrupt_payload": {
+    "message": "Підтвердити ризикову дію",
+    "tool": "book_hotel",
+    "args": {
+      "hotel": "Lisbon Riverside Hotel",
+      "dates": "2027-03-11/2027-03-13",
+      "total_cost": 420.0,
+      "currency": "EUR"
+    },
+    "agent_name": "booking"
+  },
+  "answer": "Дія book_hotel відхилена. Причина: manual reject.",
+  "completed": true,
+  "bookings_before": 0,
+  "bookings_after": 0,
+  "changed_storage": false
+}
